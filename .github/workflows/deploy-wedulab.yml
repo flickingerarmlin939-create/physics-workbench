@@ -1,0 +1,95 @@
+name: Deploy WeduLab to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone WeduLab open-source repository
+        run: |
+          git clone --depth 1 https://github.com/huangyingting/wedulab.git _wedulab
+
+      - name: Prepare static WeduLab bundle for /physics-workbench/
+        run: |
+          mkdir -p dist
+          cp -r _wedulab/public/assets dist/assets
+          cp _wedulab/public/favicon.svg dist/favicon.svg
+          touch dist/.nojekyll
+          python3 - << 'PY'
+          import os
+          base_path = "/physics-workbench"
+          assets_dir = "dist/assets"
+          for fn in os.listdir(assets_dir):
+              if fn.endswith((".js", ".css")):
+                  p = os.path.join(assets_dir, fn)
+                  txt = open(p, "r", encoding="utf-8", errors="ignore").read()
+                  txt2 = (
+                      txt.replace('"/assets/', f'"{base_path}/assets/')
+                         .replace("'/assets/", f"'{base_path}/assets/")
+                         .replace("url(/assets/", f"url({base_path}/assets/")
+                  )
+                  if txt2 != txt:
+                      open(p, "w", encoding="utf-8").write(txt2)
+
+          index_html = f'''<!DOCTYPE html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>WeduLab 3D 交互式教学实验平台</title>
+            <link rel="icon" type="image/svg+xml" href="{base_path}/favicon.svg" />
+            <link rel="stylesheet" href="{base_path}/assets/index-DSYFP3J2.css" />
+            <style>html, body, #root {{ margin: 0; padding: 0; min-height: 100vh; width: 100%; }}</style>
+          </head>
+          <body>
+            <div id="root"></div>
+            <script>
+              (function () {{
+                var BASE = "{base_path}";
+                var path = window.location.pathname;
+                if (path === BASE || path === BASE + "/") {{
+                  window.history.replaceState(null, "", "/" + window.location.search + window.location.hash);
+                }} else if (path.indexOf(BASE + "/") === 0) {{
+                  window.history.replaceState(null, "", path.slice(BASE.length) + window.location.search + window.location.hash);
+                }}
+                var baseEl = document.createElement("base");
+                baseEl.href = window.location.origin + BASE + "/";
+                document.head.appendChild(baseEl);
+              }})();
+            </script>
+            <script type="module" src="{base_path}/assets/index-tBqfIJMJ.js"></script>
+          </body>
+          </html>
+          '''
+          for target in ("dist/index.html", "dist/404.html"):
+              open(target, "w", encoding="utf-8").write(index_html)
+          print("WeduLab static dist prepared successfully.")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'dist'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
