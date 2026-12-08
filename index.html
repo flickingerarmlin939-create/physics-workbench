@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>物理教学双技能工作台 · 课堂PPT + 识图讲义 + 3D立体模型</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1d4ed8;
+    --primary-soft: #dbeafe;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; min-height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px; line-height: 1.6;
+  }
+
+  /* Top Navigation Bar */
+  .navbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1.5px solid var(--border);
+    padding: 10px 20px; display: flex; align-items: center;
+    justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.05);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 17px;
+  }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 16px;
+  }
+  .brand-sub {
+    font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--teal-soft); color: var(--teal);
+  }
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-tab {
+    min-height: 40px; padding: 7px 16px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface-2);
+    color: var(--ink); font-weight: 800; font-size: 14px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-tab:hover { border-color: var(--primary); color: var(--primary); }
+  .nav-tab.active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  }
+
+  /* Main Container */
+  .main { max-width: 1440px; margin: 0 auto; padding: 18px 20px 36px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1.5px solid #e2e8f0; flex-wrap: wrap;
+  }
+  .card-head h2 { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .tag {
+    font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .tag.purple { background: var(--purple-soft); color: var(--purple); }
+
+  .two-col { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+  .ocr-grid { display: grid; grid-template-columns: 400px 1fr; gap: 18px; align-items: start; }
+  .right-stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+  @media (max-width: 1020px) {
+    .two-col, .ocr-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Buttons & Form Inputs */
+  .btn {
+    min-height: 38px; padding: 7px 14px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--ink); font-weight: 700; font-size: 13.5px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover { background: #1e40af; color: #fff; }
+  .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn.teal:hover { background: #115e59; color: #fff; }
+  .btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.sm { min-height: 32px; padding: 4px 10px; font-size: 12.5px; }
+
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+  .input, .textarea, .select {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 9px 12px; font-family: inherit; font-size: 14px; color: var(--ink);
+    background: var(--surface-2);
+  }
+  .textarea { min-height: 155px; resize: vertical; line-height: 1.55; }
+  .input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+  /* Upload Dropzone */
+  .dropzone {
+    border: 2px dashed #94a3b8; border-radius: 12px; padding: 16px;
+    text-align: center; background: var(--surface-2); cursor: pointer;
+    transition: all 0.15s; margin-bottom: 12px;
+  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--primary); background: var(--primary-soft); }
+  .dropzone p { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .dropzone span { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; }
+  .upload-preview {
+    margin-top: 10px; display: none; border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px; background: #fff; text-align: center;
+  }
+  .upload-preview img { max-width: 100%; max-height: 190px; border-radius: 6px; object-fit: contain; }
+  .upload-meta { font-size: 12px; color: var(--teal); font-weight: 700; margin-top: 6px; }
+
+  /* Chip Pills */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .chip {
+    padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface-2); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; color: var(--ink); transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* ==================== SKILL 1: PPT PREVIEW STAGE ==================== */
+  .ppt-stage {
+    background: #ffffff; border: 1.5px solid var(--border); border-radius: 14px;
+    min-height: 490px; display: flex; flex-direction: column; overflow: hidden;
+    position: relative;
+  }
+  .ppt-stage.dark { background: #0f172a; color: #f1f5f9; border-color: #334155; }
+  .ppt-stage.dark .ppt-bar { background: #1e293b; border-color: #334155; }
+  .ppt-stage.dark .ppt-qbox, .ppt-stage.dark .ppt-step { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+  .ppt-viewport {
+    flex: 1; padding: 26px 32px; position: relative; overflow-y: auto;
+    display: flex; flex-direction: column;
+  }
+  .ppt-slide-title {
+    font-size: 22px; font-weight: 900; padding-bottom: 10px;
+    margin-bottom: 16px; border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ppt-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
+  @media (max-width: 760px) { .ppt-split { grid-template-columns: 1fr; } }
+  .ppt-qbox {
+    background: var(--surface-2); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .ppt-step {
+    background: var(--surface-2); border: 1.5px solid var(--border);
+    border-left: 4px solid var(--primary); border-radius: 10px;
+    margin-bottom: 10px; cursor: pointer; overflow: hidden;
+  }
+  .ppt-step-h {
+    padding: 10px 14px; font-weight: 800; font-size: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ppt-step-b { display: none; padding: 10px 14px 12px; border-top: 1px dashed var(--border); font-size: 14.5px; }
+  .ppt-step.open .ppt-step-b { display: block; }
+  .ppt-bar {
+    padding: 10px 16px; background: var(--surface-2); border-top: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  #pptDrawCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 10; touch-action: none;
+  }
+  #pptDrawCanvas.active { pointer-events: auto; cursor: crosshair; }
+
+  /* ==================== 3D STEREOSCOPIC PHYSICS VIEWPORT ==================== */
+  .viz3d-shell {
+    background: #0b1120; border-radius: 14px; overflow: hidden;
+    border: 1.5px solid #1e293b; color: #e2e8f0;
+  }
+  .viz3d-head {
+    padding: 10px 16px; background: #111827; border-bottom: 1px solid #1f2937;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .viz3d-title { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .viz3d-badge {
+    font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.18); color: #38bdf8; font-weight: 800;
+  }
+  .viz3d-canvas-wrap {
+    position: relative; width: 100%; height: 390px; cursor: grab;
+    background: radial-gradient(circle at 50% 42%, #172554 0%, #0b1120 75%);
+  }
+  .viz3d-canvas-wrap.tall { height: 520px; }
+  .viz3d-canvas-wrap:active { cursor: grabbing; }
+  .viz3d-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+  .viz3d-hud {
+    position: absolute; left: 12px; bottom: 12px;
+    background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 10px; padding: 8px 12px; font-size: 12.5px; color: #e2e8f0;
+    pointer-events: none; max-width: 82%;
+  }
+  .viz3d-hud b { color: #38bdf8; }
+  .viz3d-tip {
+    position: absolute; right: 12px; top: 10px;
+    background: rgba(15, 23, 42, 0.72); padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; color: #94a3b8; pointer-events: none;
+  }
+  .viz3d-controls {
+    padding: 12px 16px; background: #0f172a; border-top: 1px solid #1e293b;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  }
+  .slider-group {
+    display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #cbd5e1;
+  }
+  .slider-group input[type=range] { width: 120px; accent-color: #38bdf8; cursor: pointer; }
+  .slider-val { color: #38bdf8; font-weight: 800; min-width: 48px; }
+  .viz-btn {
+    padding: 5px 11px; border-radius: 8px; border: 1px solid #334155;
+    background: #1e293b; color: #e2e8f0; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .viz-btn:hover, .viz-btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+
+  /* ==================== SKILL 2: HANDOUT PREVIEW ==================== */
+  .handout-box {
+    border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 20px 24px; background: #ffffff;
+  }
+  .h-sec-title {
+    font-size: 15px; font-weight: 900; padding: 5px 12px;
+    border-left: 4px solid var(--primary); background: var(--primary-soft);
+    margin: 14px 0 10px; border-radius: 0 6px 6px 0;
+  }
+  .h-sec-title.ans { border-left-color: var(--teal); background: var(--teal-soft); }
+  .h-sec-title.sol { border-left-color: var(--amber); background: var(--amber-soft); }
+  .h-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+  .h-table th, .h-table td { border: 1px solid #94a3b8; padding: 7px 10px; text-align: center; }
+  .h-table th { background: #f8fafc; font-weight: 800; }
+  .h-pitfall {
+    margin-top: 8px; padding: 7px 12px; border-left: 3px solid var(--red);
+    background: var(--red-soft); color: #7f1d1d; font-size: 13.5px; border-radius: 0 6px 6px 0;
+  }
+  .handout-box.mode-q .h-ans-part,
+  .handout-box.mode-q .h-sol-part { display: none; }
+  .handout-box.mode-s .h-q-part { display: none; }
+
+  /* ==================== DEEPTUTOR HYBRID MODULE ==================== */
+  .dt-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+    color: #f8fafc; border-radius: 14px; padding: 16px 20px; margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  }
+  .dt-banner-info h3 { font-size: 17px; font-weight: 900; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .dt-banner-info p { font-size: 13px; color: #cbd5e1; }
+  .dt-bridge-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dt-url-input {
+    width: 210px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(15,23,42,0.55); color: #f8fafc; font-size: 13px; font-weight: 700;
+  }
+  .dt-link-btn {
+    min-height: 36px; padding: 6px 14px; border-radius: 8px; text-decoration: none;
+    background: #38bdf8; color: #0f172a; font-weight: 800; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dt-link-btn:hover { background: #7dd3fc; }
+  .dt-layout { display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .dt-layout { grid-template-columns: 1fr; } }
+  .dt-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .dt-subpanel { display: none; }
+  .dt-subpanel.active { display: block; }
+  .dt-progress-bar {
+    height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0 14px;
+  }
+  .dt-progress-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #0f766e); width: 0%; transition: width 0.25s; }
+  .dt-step-item {
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    margin-bottom: 12px; background: var(--surface-2); transition: border-color 0.15s;
+  }
+  .dt-step-item.done { border-color: #16a34a; background: #f0fdf4; }
+  .dt-step-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .dt-step-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .dt-quiz-card {
+    border: 1.5px solid var(--border); border-left: 4px solid var(--purple);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: var(--surface-2);
+  }
+  .dt-quiz-ans {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: #fff; border: 1px dashed var(--border); font-size: 14px;
+  }
+  .dt-quiz-card.open .dt-quiz-ans { display: block; }
+  .dt-notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+  .dt-note-card {
+    border-radius: 12px; padding: 14px; border: 1.5px solid var(--border);
+    background: var(--surface-2); display: flex; flex-direction: column; gap: 6px;
+  }
+  .dt-note-card.c-blue { border-left: 5px solid #2563eb; background: #eff6ff; }
+  .dt-note-card.c-teal { border-left: 5px solid #0d9488; background: #f0fdfa; }
+  .dt-note-card.c-red { border-left: 5px solid #dc2626; background: #fef2f2; }
+  .dt-note-card.c-purple { border-left: 5px solid #7c3aed; background: #f5f3ff; }
+
+  /* ==================== ONLINE AI MODE & MODAL ==================== */
+  .mode-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .mode-pill:hover { border-color: var(--primary); color: var(--primary); }
+  .mode-pill.online { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+  .mode-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+  .mode-pill.online .mode-dot { background: #16a34a; box-shadow: 0 0 8px rgba(22,163,74,0.7); }
+
+  .modal-mask {
+    display: none; position: fixed; inset: 0; z-index: 80;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+    width: min(620px, 96vw); max-height: 88vh; overflow-y: auto;
+    padding: 20px 24px; box-shadow: 0 20px 50px rgba(15,23,42,0.28);
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px solid #e2e8f0;
+  }
+  .modal-head h3 { font-size: 17px; font-weight: 900; }
+  .status-banner {
+    padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    margin-bottom: 12px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .status-banner.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .status-banner.err { background: var(--red-soft); border-color: #fca5a5; color: #991b1b; }
+  .deploy-tips {
+    margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: var(--primary-soft); border-left: 4px solid var(--primary); font-size: 13px;
+  }
+  .chat-box {
+    border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface-2);
+    height: 310px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .chat-msg {
+    max-width: 88%; padding: 10px 14px; border-radius: 12px; font-size: 14px; white-space: pre-wrap;
+  }
+  .chat-msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+  .chat-msg.ai { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--ink); }
+
+  /* Toast */
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 90;
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Print Rules for Handout */
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    .navbar, .no-print, #tabPpt, #tabStudio, .ocr-left, .viz3d-shell { display: none !important; }
+    body { background: #fff; }
+    .main { padding: 0; max-width: 100%; }
+    .ocr-grid { display: block; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .handout-box { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar no-print">
+  <div class="brand">
+    <div class="brand-icon">物</div>
+    <span>物理教学双技能工作台</span>
+    <span class="brand-sub" id="brandModeTag">离线/在线双模</span>
+    <button class="mode-pill" id="btnOpenOnlineModal" title="配置在线 AI 接口与云端使用">
+      <span class="mode-dot" id="modeDot"></span>
+      <span id="modeLabel">离线模式 · 点击开启在线 AI</span>
+    </button>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="tabOcr">技能二：识图解题讲义 + 3D模型</button>
+    <button class="nav-tab" data-tab="tabPpt">技能一：课堂 HTML PPT 生成</button>
+    <button class="nav-tab" data-tab="tabStudio">3D 物理模型全屏实验室</button>
+    <button class="nav-tab" data-tab="tabDeepTutor">DeepTutor 智能导师</button>
+  </nav>
+</header>
+
+<main class="main">
+
+  <!-- ==================== TAB 1 (DEFAULT): SKILL 2 OCR HANDOUT + 3D MODEL ==================== -->
+  <section id="tabOcr" class="panel active">
+    <div class="ocr-grid">
+      <!-- Left: Upload & Scenario Controls -->
+      <div class="card ocr-left no-print">
+        <div class="card-head">
+          <h2>导入题目 / 上传图片 <span class="tag teal">teaching-ocr-handout</span></h2>
+        </div>
+
+        <div class="dropzone" id="ocrDropzone">
+          <p>点击或拖拽上传试题图片 / PDF / Word / TXT</p>
+          <span>支持 .png / .jpg / .webp / .pdf / .docx / .txt，自动匹配 3D 物理情境</span>
+          <input type="file" id="ocrFileInput" accept="image/*,.pdf,.docx,.txt,.md" style="display:none;"/>
+          <div class="upload-preview" id="ocrUploadPreview">
+            <img id="ocrPreviewImg" alt="已上传试题预览"/>
+            <div class="upload-meta" id="ocrUploadMeta"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>一键载入七大物理情境典例（同步切换 3D 立体模型）：</label>
+          <div class="chips" id="domainChips">
+            <button class="chip active" data-domain="circuit">电学电路</button>
+            <button class="chip" data-domain="newton">牛顿运动学</button>
+            <button class="chip" data-domain="celestial">天体运动</button>
+            <button class="chip" data-domain="circular">圆周运动</button>
+            <button class="chip" data-domain="em">电磁学</button>
+            <button class="chip" data-domain="vibration">机械振动</button>
+            <button class="chip" data-domain="wave">机械波</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ocrTitleInput">讲义标题</label>
+          <input class="input" id="ocrTitleInput" value="高二物理专题精练 · 闭合电路动态分析"/>
+        </div>
+
+        <div class="field">
+          <label for="ocrTextInput">题干内容（上传图片后可补充关键词，系统自动判定 3D 情境并生成讲义）</label>
+          <textarea class="textarea" id="ocrTextInput"></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary" id="btnAnalyzeOcr">智能识别情境并生成讲义 + 3D模型</button>
+          <button class="btn" id="btnAiVisionSolve" title="在线模式下调用多模态大模型真实识图解题">在线 AI 深度识图解题</button>
+          <button class="btn teal" id="btnExportHandout">导出离线讲义 (.html)</button>
+        </div>
+      </div>
+
+      <!-- Right: Live 3D Stereoscopic Model + Printable Student Handout -->
+      <div class="right-stack">
+        <!-- 3D Stereoscopic Viewport -->
+        <div class="viz3d-shell no-print">
+          <div class="viz3d-head">
+            <div class="viz3d-title">
+              <span id="ocr3dTitle">3D 立体物理模型：闭合电路欧姆定律</span>
+              <span class="viz3d-badge" id="ocr3dBadge">电学电路</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="viz-btn active" id="btnOcrPlay">暂停/播放</button>
+              <button class="viz-btn active" id="btnOcrAutoRot">自动旋转</button>
+              <button class="viz-btn active" id="btnOcrVec">矢量标注</button>
+              <button class="viz-btn" id="btnOcrReset">重置视角</button>
+            </div>
+          </div>
+          <div class="viz3d-canvas-wrap" id="ocrCanvasWrap">
+            <canvas id="ocr3dCanvas"></canvas>
+            <div class="viz3d-tip">鼠标/触屏拖动 360° 旋转 · 滚轮缩放</div>
+            <div class="viz3d-hud" id="ocr3dHud"></div>
+          </div>
+          <div class="viz3d-controls" id="ocr3dControls"></div>
+        </div>
+
+        <!-- Student Handout Output -->
+        <div class="card">
+          <div class="card-head no-print">
+            <h2>学生解析讲义预览 <span class="tag amber">原题汇编 + 速查表 + 分步解析</span></h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn sm active" data-hmode="full">完整版</button>
+              <button class="btn sm" data-hmode="q">仅原题打印</button>
+              <button class="btn sm" data-hmode="s">仅答案解析</button>
+              <button class="btn sm teal" id="btnPrintHandout">打印 / 另存 PDF</button>
+            </div>
+          </div>
+          <div class="handout-box" id="handoutPreview"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: SKILL 1 CLASSROOM HTML PPT ==================== -->
+  <section id="tabPpt" class="panel">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>导入教案或试卷 <span class="tag">classroom-html-ppt</span></h2>
+        </div>
+
+        <div class="dropzone" id="pptDropzone">
+          <p>点击或拖拽导入教案 / 试卷文件</p>
+          <span>支持 .txt / .md / .json，或直接在下方粘贴教案与题目</span>
+          <input type="file" id="pptFileInput" accept=".txt,.md,.json,.html" style="display:none;"/>
+        </div>
+
+        <div class="field">
+          <label>快捷模板示例：</label>
+          <div class="chips">
+            <button class="chip active" id="btnPresetLesson">教案示例：受迫振动与共振</button>
+            <button class="chip" id="btnPresetExam">试卷示例：力学与电磁讲评</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pptTitleInput">课件标题</label>
+          <input class="input" id="pptTitleInput" value="2.6 受迫振动 共振（课堂教学PPT）"/>
+        </div>
+
+        <div class="field">
+          <label for="pptModeSelect">课件模式</label>
+          <select class="select" id="pptModeSelect">
+            <option value="auto">自动识别（教案要点页 + 题目左右分栏页）</option>
+            <option value="lesson">教案新授课模式</option>
+            <option value="exam">试卷讲评模式（全左右分栏）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pptSourceInput">教学内容（用 # 表示分节标题，用 Q: 或 1. 表示左右分栏讲题页，解析用 解: 开头）</label>
+          <textarea class="textarea" id="pptSourceInput" style="min-height:200px;"></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary" id="btnBuildPpt">生成课堂 PPT</button>
+          <button class="btn" id="btnAiBuildPpt" title="在线模式下由大模型自动提炼教案并生成分栏PPT">在线 AI 智能排版</button>
+          <button class="btn teal" id="btnExportPpt">导出离线 PPT (.html)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>课堂实时演示预览 <span class="tag purple">左右分栏 · 点击展开 · 白板画笔</span></h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn sm" id="btnPptRevealNext">展开下一步</button>
+            <button class="btn sm" id="btnPptToggleAll">全部显示/隐藏</button>
+            <button class="btn sm" id="btnPptPenRed">红笔</button>
+            <button class="btn sm" id="btnPptPenBlue">蓝笔</button>
+            <button class="btn sm" id="btnPptClearPen">清屏</button>
+            <button class="btn sm" id="btnPptTheme">黑板模式</button>
+            <button class="btn sm primary" id="btnPptFull">全屏播放</button>
+          </div>
+        </div>
+
+        <div class="ppt-stage" id="pptStage">
+          <div class="ppt-viewport" id="pptViewport"></div>
+          <canvas id="pptDrawCanvas"></canvas>
+          <div class="ppt-bar">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn sm" id="btnPptPrev">◀ 上一页</button>
+              <button class="btn sm" id="btnPptNext">下一页 ▶</button>
+              <select class="select" id="pptSlideJump" style="width:auto;min-width:190px;padding:5px 10px;"></select>
+            </div>
+            <span id="pptPageLabel" style="font-weight:800;font-size:13.5px;">1 / 1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: FULLSCREEN 3D PHYSICS STUDIO ==================== -->
+  <section id="tabStudio" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>3D 物理立体模型实验室 <span class="tag teal">覆盖高中物理七大核心模块</span></h2>
+        <div class="chips" id="studioDomainChips" style="margin:0;">
+          <button class="chip active" data-sdomain="circuit">电学电路</button>
+          <button class="chip" data-sdomain="newton">牛顿运动学</button>
+          <button class="chip" data-sdomain="celestial">天体运动</button>
+          <button class="chip" data-sdomain="circular">圆周运动</button>
+          <button class="chip" data-sdomain="em">电磁学</button>
+          <button class="chip" data-sdomain="vibration">机械振动</button>
+          <button class="chip" data-sdomain="wave">机械波</button>
+        </div>
+      </div>
+
+      <div class="viz3d-shell">
+        <div class="viz3d-head">
+          <div class="viz3d-title">
+            <span id="studio3dTitle">3D 立体物理模型：闭合电路欧姆定律</span>
+            <span class="viz3d-badge" id="studio3dBadge">电学电路</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="viz-btn active" id="btnStudioPlay">暂停/播放</button>
+            <button class="viz-btn active" id="btnStudioAutoRot">自动旋转</button>
+            <button class="viz-btn active" id="btnStudioVec">矢量标注</button>
+            <button class="viz-btn" id="btnStudioReset">重置视角</button>
+            <button class="viz-btn" id="btnStudioFull">全屏演示</button>
+          </div>
+        </div>
+        <div class="viz3d-canvas-wrap tall" id="studioCanvasWrap">
+          <canvas id="studio3dCanvas"></canvas>
+          <div class="viz3d-tip">鼠标/触屏拖动 360° 旋转 · 滚轮缩放 · 适配希沃白板触控</div>
+          <div class="viz3d-hud" id="studio3dHud"></div>
+        </div>
+        <div class="viz3d-controls" id="studio3dControls"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: DEEPTUTOR HYBRID TUTORING MODULE ==================== -->
+  <section id="tabDeepTutor" class="panel">
+    <div class="dt-banner">
+      <div class="dt-banner-info">
+        <h3>DeepTutor 双轨教学工作台 <span class="viz3d-badge">HKUDS/DeepTutor 联动 + 离线模式</span></h3>
+        <p>联网办公时可一键直达本机部署的原版 DeepTutor (Python + Next.js)；进教室断网时可直接使用下方离线引导式学习、变式出题与知识笔记。</p>
+      </div>
+      <div class="dt-bridge-controls">
+        <input class="dt-url-input" id="dtLocalUrl" value="http://localhost:3782" aria-label="本机DeepTutor地址"/>
+        <a class="dt-link-btn" id="dtLaunchLink" href="http://localhost:3782" target="_blank" rel="noopener noreferrer">打开本机 DeepTutor ↗</a>
+        <button class="viz-btn" id="btnDtExportKb">导出 DeepTutor 知识库 (.md)</button>
+      </div>
+    </div>
+
+    <div class="dt-layout">
+      <!-- Left: Topic & Mode Control -->
+      <div class="card">
+        <div class="card-head">
+          <h2>物理知识专题选择 <span class="tag purple">7大模块</span></h2>
+        </div>
+        <div class="chips" id="dtDomainChips">
+          <button class="chip active" data-dtdomain="circuit">电学电路</button>
+          <button class="chip" data-dtdomain="newton">牛顿运动学</button>
+          <button class="chip" data-dtdomain="celestial">天体运动</button>
+          <button class="chip" data-dtdomain="circular">圆周运动</button>
+          <button class="chip" data-dtdomain="em">电磁学</button>
+          <button class="chip" data-dtdomain="vibration">机械振动</button>
+          <button class="chip" data-dtdomain="wave">机械波</button>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label>本专题引导学习进度：<span id="dtProgText" style="color:var(--primary);">0 / 4 步</span></label>
+          <div class="dt-progress-bar"><div class="dt-progress-fill" id="dtProgFill"></div></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+          <button class="btn primary" id="btnDtJump3D">联动打开本专题 3D 立体模型</button>
+          <button class="btn teal" id="btnDtPushPpt">推送本专题变式题到“课堂 PPT”</button>
+          <button class="btn" id="btnDtPushHandout">推送本专题变式题到“识图讲义”</button>
+        </div>
+
+        <div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--muted);">
+          <b>原版部署提示：</b>下载配套的 <code>DeepTutor_Windows_一键部署包.zip</code>，解压后双击 <code>1_一键安装与引导配置_DeepTutor.bat</code> 即可在 Windows 本机启动完整版多智能体 DeepTutor 服务。
+        </div>
+      </div>
+
+      <!-- Right: 3 DeepTutor Offline Core Workflows -->
+      <div class="card">
+        <div class="dt-subtabs">
+          <button class="btn active" data-dtsub="dtSubGuide">① 引导式学习路径 (Guided Learning)</button>
+          <button class="btn" data-dtsub="dtSubQuiz">② 智能变式出题 (Practice Generator)</button>
+          <button class="btn" data-dtsub="dtSubNotes">③ 知识中枢与彩色笔记 (Knowledge Hub)</button>
+          <button class="btn" data-dtsub="dtSubChat">④ 在线 AI 物理导师对话</button>
+        </div>
+
+        <!-- Sub 1: Guided Learning -->
+        <div id="dtSubGuide" class="dt-subpanel active">
+          <div id="dtGuideList"></div>
+        </div>
+
+        <!-- Sub 2: Practice Generator -->
+        <div id="dtSubQuiz" class="dt-subpanel">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label for="dtDiffSelect" style="font-size:13.5px;font-weight:800;">目标难度：</label>
+              <select class="select" id="dtDiffSelect" style="width:auto;padding:5px 12px;">
+                <option value="all">全部梯度（基础 + 中档 + 拔高）</option>
+                <option value="basic">基础夯实</option>
+                <option value="mid">高考中档</option>
+                <option value="hard">压轴拓展</option>
+              </select>
+            </div>
+            <button class="btn sm primary" id="btnDtGenQuiz">刷新变式题组</button>
+          </div>
+          <div id="dtQuizList"></div>
+        </div>
+
+        <!-- Sub 4: Online AI Tutor Chat -->
+        <div id="dtSubChat" class="dt-subpanel">
+          <div class="chat-box" id="dtChatBox">
+            <div class="chat-msg ai">你好！我是你的在线高中物理 AI 导师。开启顶部「在线 AI 模式」并配置 API Key 后，你可以直接向我提问、让我根据任意知识点出变式题，或解析学生错因；未联网时我也会基于本地七大物理知识库给出即时答复。</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input class="input" id="dtChatInput" placeholder="输入物理问题（如：如何用3D模型向学生讲清洛伦兹力不做功？）"/>
+            <button class="btn primary" id="btnDtSendChat">发送</button>
+            <button class="btn" id="btnDtClearChat">清空</button>
+          </div>
+        </div>
+
+        <!-- Sub 3: Knowledge Hub & Colored Notes -->
+        <div id="dtSubNotes" class="dt-subpanel">
+          <div style="display:grid;grid-template-columns:1fr 140px auto;gap:8px;margin-bottom:10px;">
+            <input class="input" id="dtNoteTitle" placeholder="输入笔记标题（如：闭合电路串反并同口诀）"/>
+            <select class="select" id="dtNoteColor">
+              <option value="c-blue">蓝·核心规律</option>
+              <option value="c-teal">绿·实验技巧</option>
+              <option value="c-red">红·高频易错</option>
+              <option value="c-purple">紫·命题母题</option>
+            </select>
+            <button class="btn primary" id="btnDtAddNote">保存笔记</button>
+          </div>
+          <textarea class="textarea" id="dtNoteBody" style="min-height:76px;margin-bottom:10px;" placeholder="记录课堂洞见、学生高频错因或实验改进点，可一键导出为 DeepTutor 知识库 Markdown..."></textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <input class="input" id="dtNoteSearch" style="max-width:280px;" placeholder="按关键词检索笔记..."/>
+            <span id="dtNoteCount" style="font-size:13px;font-weight:700;color:var(--muted);"></span>
+          </div>
+          <div class="dt-notes-grid" id="dtNotesGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-mask no-print" id="onlineModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>在线使用与 AI 接口配置</h3>
+      <button class="btn sm" id="btnCloseOnlineModal">关闭</button>
+    </div>
+
+    <div class="status-banner" id="onlineStatusBanner">当前处于离线模式：所有 3D 模型、PPT 排版、讲义打印均可零网络本地运行；开启在线模式后将激活真实多模态识图解题与 AI 导师对话。</div>
+
+    <div class="field">
+      <label for="apiPresetSelect">选择在线大模型服务商（均支持浏览器直连 HTTPS）</label>
+      <select class="select" id="apiPresetSelect">
+        <option value="deepseek">DeepSeek（深度求索 · 性价比高）</option>
+        <option value="gemini">Google Gemini（OpenAI 兼容接口 · 支持图片识图）</option>
+        <option value="qwen">阿里通义千问 DashScope（支持 Qwen-VL 识图）</option>
+        <option value="openai">OpenAI（GPT-4o / GPT-4o-mini · 支持图片识图）</option>
+        <option value="custom">自定义兼容 OpenAI 的 HTTPS 接口</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="apiBaseUrl">HTTPS API 地址（仅支持 https://）</label>
+      <input class="input" id="apiBaseUrl" value="https://api.deepseek.com/v1/chat/completions"/>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field">
+        <label for="apiModelName">模型名称（Model）</label>
+        <input class="input" id="apiModelName" value="deepseek-chat"/>
+      </div>
+      <div class="field">
+        <label for="apiKeyInput">API Key（仅保存在本机浏览器）</label>
+        <input class="input" id="apiKeyInput" type="password" placeholder="sk-... 或 AIza..."/>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn primary" id="btnSaveOnlineCfg">保存并开启在线模式</button>
+      <button class="btn teal" id="btnTestOnlineCfg">测试在线连通性</button>
+      <button class="btn" id="btnSwitchOffline">切回纯离线模式</button>
+    </div>
+
+    <div class="deploy-tips">
+      <b>如何把本工作台发布成“随时可打开的在线网址”？</b><br/>
+      本工作台是单文件网页，无需购买服务器：① 将本文件改名为 <code>index.html</code>；② 上传至 <b>GitHub Pages</b>、<b>Cloudflare Pages</b> 或 <b>腾讯云 EdgeOne Pages</b>（均免费提供 HTTPS 域名）；③ 之后在办公室电脑、教室希沃白板或手机浏览器打开该网址即可直接在线使用，断网时也保留全部离线功能。
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== UTILITIES ====================
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function downloadFile(filename, content) {
+  const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ==================== 7 PHYSICS DOMAINS DATA & PRESETS ====================
+const DOMAIN_META = {
+  circuit: {
+    name: '电学电路',
+    modelTitle: '3D 立体闭合电路与滑动变阻器模型',
+    keywords: ['电路', '电阻', '电流', '电压', '电动势', '滑动变阻器', '欧姆', '灯泡', '开关', '电源', '串联', '并联'],
+    sampleTitle: '高二物理专题精练 · 闭合电路动态分析',
+    sampleText: '1. 如图所示电路中，电源电动势 E = 12 V，内阻 r = 2 Ω，定值电阻 R₁ = 4 Ω，滑动变阻器 R₂ 最大阻值为 12 Ω。闭合开关 S，将滑动变阻器滑片向右移动使接入电阻 R₂ 从 6 Ω 增大到 10 Ω，求：\n(1) 移动前电路中的总电流 I₁ 及路端电压 U₁；\n(2) 滑片移动过程中，电流表示数和电压表示数如何变化？',
+    answerQuick: [
+      { q: '第 1 题 (1)', ans: 'I₁ = 1.0 A；U₁ = 10 V' },
+      { q: '第 1 题 (2)', ans: '电流表示数减小，路端电压表示数增大' }
+    ],
+    kp: ['闭合电路欧姆定律', '串并联动态分析', '3D 电流可视化'],
+    idea: '先求外电路总电阻 R外 = R₁ + R₂，由 I = E / (R外 + r) 计算干路电流，再由 U = E - Ir 分析路端电压随外阻增大的“串反并同”规律。',
+    steps: [
+      '步骤 ①：滑片移动前，外电路总电阻 R外 = R₁ + R₂ = 4 Ω + 6 Ω = 10 Ω。',
+      '步骤 ②：由闭合电路欧姆定律得总电流 I₁ = E / (R外 + r) = 12 / (10 + 2) A = 1.0 A。',
+      '步骤 ③：路端电压 U₁ = E - I₁r = (12 - 1.0 × 2) V = 10 V。',
+      '步骤 ④：R₂ 增大 → R外 增大 → 总电流 I 减小 → 内电压 Ir 减小 → 路端电压 U = E - Ir 增大。'
+    ],
+    pitfall: '切忌混淆路端电压 U 与定值电阻分压 U₁：外电阻增大时路端电压增大，但串联定值电阻 R₁ 两端电压 U₁ = IR₁ 会随电流减小而减小！',
+    params: [
+      { key: 'E', label: '电动势 E (V)', min: 6, max: 24, step: 1, val: 12 },
+      { key: 'R2', label: '变阻器 R₂ (Ω)', min: 2, max: 14, step: 1, val: 6 }
+    ]
+  },
+  newton: {
+    name: '牛顿运动学',
+    modelTitle: '3D 立体斜面滑块受力分析与匀加速模型',
+    keywords: ['斜面', '木块', '滑块', '摩擦力', '加速度', '牛顿', '受力', '动摩擦因数', '倾角', '匀加速'],
+    sampleTitle: '高一/高二力学精练 · 斜面牛顿第二定律',
+    sampleText: '1. 质量 m = 2 kg 的物块置于倾角 θ = 37° 的固定长斜面上，物块与斜面间的动摩擦因数 μ = 0.25（已知 sin37° = 0.6，cos37° = 0.8，g = 10 m/s²）。由静止释放物块，求：\n(1) 物块受到的支持力 Fₙ 与滑动摩擦力 f；\n(2) 物块沿斜面下滑的加速度 a。',
+    answerQuick: [
+      { q: '第 1 题 (1)', ans: 'Fₙ = 16 N；f = 4 N' },
+      { q: '第 1 题 (2)', ans: 'a = 4.0 m/s²（沿斜面向下）' }
+    ],
+    kp: ['正交分解法', '牛顿第二定律', '3D 受力矢量分解'],
+    idea: '沿斜面方向与垂直斜面方向建立正交坐标系，将重力 mg 分解为 mg sinθ 与 mg cosθ，分别列平衡方程与动力学方程。',
+    steps: [
+      '步骤 ①：垂直斜面方向合力为零：Fₙ = mg cosθ = 2 × 10 × 0.8 N = 16 N。',
+      '步骤 ②：滑动摩擦力大小：f = μFₙ = 0.25 × 16 N = 4 N（方向沿斜面向上）。',
+      '步骤 ③：沿斜面方向由牛顿第二定律：mg sinθ - f = ma。',
+      '步骤 ④：代入数据：a = g(sinθ - μ cosθ) = 10 × (0.6 - 0.25 × 0.8) m/s² = 4.0 m/s²。'
+    ],
+    pitfall: '滑动摩擦力方向始终与相对运动方向相反，正压力 Fₙ = mg cosθ 而非 mg！',
+    params: [
+      { key: 'angle', label: '斜面倾角 θ (°)', min: 15, max: 55, step: 1, val: 37 },
+      { key: 'mu', label: '摩擦因数 μ', min: 0.05, max: 0.6, step: 0.05, val: 0.25 }
+    ]
+  },
+  celestial: {
+    name: '天体运动',
+    modelTitle: '3D 立体双轨道卫星与万有引力模型',
+    keywords: ['天体', '卫星', '轨道', '万有引力', '地球', '行星', '开普勒', '宇宙速度', '同步卫星', '近地'],
+    sampleTitle: '天体运动专题 · 高低轨道卫星比较',
+    sampleText: '1. 如图所示，两颗人造卫星 A、B 绕地球做匀速圆周运动，轨道半径之比 rₐ : r_b = 1 : 4。求：\n(1) 两颗卫星的线速度大小之比 vₐ : v_b；\n(2) 两颗卫星的运行周期之比 Tₐ : T_b。',
+    answerQuick: [
+      { q: '第 1 题 (1)', ans: 'vₐ : v_b = 2 : 1' },
+      { q: '第 1 题 (2)', ans: 'Tₐ : T_b = 1 : 8' }
+    ],
+    kp: ['万有引力提供向心力', '开普勒第三定律', '高轨低速大周期'],
+    idea: '利用万有引力充当向心力 GMm/r² = mv²/r = m(4π²/T²)r，直接得出 v ∝ 1/√r 与 T ∝ √(r³)。',
+    steps: [
+      '步骤 ①：由 GMm / r² = mv² / r 得 v = √(GM / r)，故 vₐ / v_b = √(r_b / rₐ) = √4 = 2 : 1。',
+      '步骤 ②：由开普勒第三定律 T² / r³ = 常量，得 Tₐ / T_b = √((rₐ / r_b)³) = √(1/64) = 1 : 8。',
+      '步骤 ③：结论口诀“高轨低速大周期”：外轨卫星 B 半径大，线速度更小、周期更长。'
+    ],
+    pitfall: '注意区分卫星轨道半径 r 与离地高度 h（r = R地 + h），切忌直接把 h 当成 r 代入比例！',
+    params: [
+      { key: 'rRatio', label: '外轨半径比', min: 1.5, max: 3.5, step: 0.1, val: 2.2 },
+      { key: 'tilt', label: '轨道倾角 (°)', min: 0, max: 45, step: 5, val: 18 }
+    ]
+  },
+  circular: {
+    name: '圆周运动',
+    modelTitle: '3D 立体圆锥摆向心力与角速度模型',
+    keywords: ['圆周', '向心力', '圆锥摆', '转盘', '角速度', '离心', '竖直面', '过山车', '拐弯'],
+    sampleTitle: '圆周运动专题 · 圆锥摆动力学分析',
+    sampleText: '1. 长为 L 的轻绳一端固定于 O 点，另一端系一质量为 m 的小球，使小球在水平面内做匀速圆周运动（圆锥摆），细绳与竖直方向夹角为 θ。求：\n(1) 小球做圆周运动的向心力大小 Fₙ；\n(2) 小球运动的角速度 ω 与周期 T。',
+    answerQuick: [
+      { q: '第 1 题 (1)', ans: 'Fₙ = mg tanθ' },
+      { q: '第 1 题 (2)', ans: 'ω = √(g / (L cosθ))；T = 2π√(L cosθ / g)' }
+    ],
+    kp: ['圆锥摆受力分析', '向心力来源', '竖直高度 h = L cosθ'],
+    idea: '小球只受重力 mg 与绳拉力 T，合力沿水平方向指向圆心，充当向心力；圆周半径 r = L sinθ。',
+    steps: [
+      '步骤 ①：竖直方向平衡：T cosθ = mg；水平方向提供向心力：Fₙ = T sinθ = mg tanθ。',
+      '步骤 ②：由 Fₙ = mω²r 且 r = L sinθ，得 mg tanθ = mω²(L sinθ)。',
+      '步骤 ③：消去 m 与 sinθ 得 ω = √(g / (L cosθ))，周期 T = 2π/ω = 2π√(L cosθ / g)。'
+    ],
+    pitfall: '圆锥摆的周期只取决于悬点到圆平面的竖直高度 h = L cosθ，角速度越大，摆角 θ 越大，悬点下方高度 h 越小！',
+    params: [
+      { key: 'omega', label: '角速度 ω (rad/s)', min: 1.4, max: 4.0, step: 0.1, val: 2.4 },
+      { key: 'L', label: '摆长 L (m)', min: 1.0, max: 2.4, step: 0.1, val: 1.6 }
+    ]
+  },
+  em: {
+    name: '电磁学',
+    modelTitle: '3D 立体带电粒子在匀强磁场中的螺旋/圆周运动',
+    keywords: ['磁场', '洛伦兹力', '安培力', '电磁感应', '带电粒子', '磁感应强度', '左手定则', '螺旋', '回旋加速器', '导体棒'],
+    sampleTitle: '电磁学专题 · 带电粒子在匀强磁场中的运动',
+    sampleText: '1. 质量为 m、电荷量为 +q 的粒子以速度 v 射入磁感应强度为 B 的匀强磁场中，速度方向与磁场方向夹角为 α（当 α = 90° 时为匀速圆周运动，0° < α < 90° 时为等距螺旋运动）。求：\n(1) 粒子垂直磁场分运动对应的轨道半径 R 与周期 T；\n(2) 螺旋运动的螺距 d。',
+    answerQuick: [
+      { q: '第 1 题 (1)', ans: 'R = mv sinα / (qB)；T = 2πm / (qB)' },
+      { q: '第 1 题 (2)', ans: 'd = (2πmv cosα) / (qB)' }
+    ],
+    kp: ['洛伦兹力 F = qvB', '左手定则判方向', '3D 螺旋运动分解'],
+    idea: '将入射速度分解为垂直磁场的 v⊥ = v sinα（做匀速圆周运动）与平行磁场的 v∥ = v cosα（做匀速直线运动），合运动为等距螺旋线。',
+    steps: [
+      '步骤 ①：垂直磁场方向洛伦兹力提供向心力：qv⊥B = mv⊥² / R，解得 R = mv sinα / (qB)。',
+      '步骤 ②：圆周运动周期 T = 2πR / v⊥ = 2πm / (qB)（与速度 v 无关！）。',
+      '步骤 ③：沿磁场方向匀速前进，一个周期前进的螺距 d = v∥T = (2πmv cosα) / (qB)。'
+    ],
+    pitfall: '洛伦兹力永远垂直于速度方向，对带电粒子永不做功！且圆周周期 T = 2πm/(qB) 与入射速率无关。',
+    params: [
+      { key: 'B', label: '磁感应强度 B (T)', min: 0.5, max: 2.5, step: 0.1, val: 1.2 },
+      { key: 'pitch', label: '轴向速度 v∥', min: 0, max: 1.5, step: 0.1, val: 0.6 }
+    ]
+  },
+  vibration: {
+    name: '机械振动',
+    modelTitle: '3D 立体弹簧振子受迫振动与共振模型',
+    keywords: ['振动', '简谐', '单摆', '弹簧振子', '共振', '受迫振动', '阻尼', '回复力', '固有频率', '摆长'],
+    sampleTitle: '机械振动专题 · 受迫振动与共振规律',
+    sampleText: '1. 如图所示，一竖直弹簧振子的固有频率为 f₀ = 2.0 Hz。现通过顶部曲轴对其施加周期性驱动力，驱动力频率 f 可连续调节。求：\n(1) 当驱动力频率调为 f = 4.0 Hz 且振动稳定后，振子的振动周期 T 为多少？\n(2) 驱动力频率调为多大时，弹簧振子的振幅达到最大？',
+    answerQuick: [
+      { q: '第 1 题 (1)', ans: 'T = 0.25 s' },
+      { q: '第 1 题 (2)', ans: 'f = 2.0 Hz（发生共振）' }
+    ],
+    kp: ['受迫振动频率规律', '共振条件 f驱 = f₀', '3D 弹簧振子动态'],
+    idea: '受迫振动稳定后的频率总等于驱动力频率，与固有频率无关；当驱动力频率等于固有频率时发生共振，振幅最大。',
+    steps: [
+      '步骤 ①：振动稳定后频率 f振 = f驱 = 4.0 Hz，故周期 T = 1 / f驱 = 1 / 4.0 s = 0.25 s。',
+      '步骤 ②：当驱动力频率等于系统固有频率 f = f₀ = 2.0 Hz 时，系统发生共振，振幅达到最大值。'
+    ],
+    pitfall: '不要把固有频率 2.0 Hz 当成稳定后的振动频率！拖动下方 3D 滑块至 f/f₀ = 1.00 可直观看到共振振幅飙升。',
+    params: [
+      { key: 'freqRatio', label: '频率比 f/f₀', min: 0.3, max: 2.0, step: 0.05, val: 1.0 },
+      { key: 'damping', label: '阻尼系数 ζ', min: 0.08, max: 0.45, step: 0.02, val: 0.14 }
+    ]
+  },
+  wave: {
+    name: '机械波',
+    modelTitle: '3D 立体横波曲面传播与质点振动模型',
+    keywords: ['机械波', '横波', '纵波', '波长', '波速', '波形图', '波峰', '波谷', '干涉', '衍射', '质点'],
+    sampleTitle: '机械波专题 · 波形传播与质点振动方向',
+    sampleText: '1. 一列简谐横波沿 x 轴正方向传播，波长 λ = 4.0 m，频率 f = 2.0 Hz，振幅 A = 0.2 m。求：\n(1) 该列波的传播速度 v；\n(2) 经过 t = 0.25 s，波向前传播的距离 Δx，以及此时某平衡位置质点经过的路程 s。',
+    answerQuick: [
+      { q: '第 1 题 (1)', ans: 'v = 8.0 m/s' },
+      { q: '第 1 题 (2)', ans: 'Δx = 2.0 m；质点路程 s = 0.4 m' }
+    ],
+    kp: ['波速公式 v = λf', '波的平移与质点不迁移', '3D 立体波面'],
+    idea: '波速由 v = λf 计算；机械波传播过程中波形向前平移，但介质质点仅在各自平衡位置附近上下振动，绝不随波迁移。',
+    steps: [
+      '步骤 ①：波速 v = λf = 4.0 × 2.0 m/s = 8.0 m/s，周期 T = 1/f = 0.5 s。',
+      '步骤 ②：Δt = 0.25 s = T/2，故波向前传播距离 Δx = vΔt = 8.0 × 0.25 m = 2.0 m（半个波长）。',
+      '步骤 ③：质点在半个周期内通过的路程恒为 2A = 2 × 0.2 m = 0.4 m。'
+    ],
+    pitfall: '高频易错：介质质点只上下振动不随波迁移！观察 3D 模型中红色高亮质点，它始终停留在同一水平坐标处上下往复。',
+    params: [
+      { key: 'wavelength', label: '波长 λ (m)', min: 2.0, max: 6.0, step: 0.2, val: 4.0 },
+      { key: 'freq', label: '频率 f (Hz)', min: 0.5, max: 2.5, step: 0.1, val: 1.2 }
+    ]
+  }
+};
+
+// ==================== PURE-JS 3D STEREOSCOPIC PHYSICS ENGINE ====================
+class Physics3DViewer {
+  constructor(canvasId, wrapId, hudId, ctrlId, titleId, badgeId) {
+    this.canvas = document.getElementById(canvasId);
+    this.ctx = this.canvas.getContext('2d');
+    this.wrap = document.getElementById(wrapId);
+    this.hud = document.getElementById(hudId);
+    this.ctrl = document.getElementById(ctrlId);
+    this.titleEl = document.getElementById(titleId);
+    this.badgeEl = document.getElementById(badgeId);
+
+    this.domain = 'circuit';
+    this.yaw = -0.58;
+    this.pitch = 0.42;
+    this.zoom = 1.0;
+    this.playing = true;
+    this.autoRotate = true;
+    this.showVectors = true;
+    this.t = 0;
+    this.params = {};
+    this.dragging = false;
+    this.lastX = 0;
+    this.lastY = 0;
+
+    this.initInteraction();
+    this.setDomain('circuit');
+  }
+
+  initInteraction() {
+    this.wrap.addEventListener('pointerdown', e => {
+      this.dragging = true;
+      this.autoRotate = false;
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+      this.wrap.setPointerCapture(e.pointerId);
+    });
+    this.wrap.addEventListener('pointermove', e => {
+      if (!this.dragging) return;
+      const dx = e.clientX - this.lastX;
+      const dy = e.clientY - this.lastY;
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+      this.yaw += dx * 0.009;
+      this.pitch = Math.max(-1.25, Math.min(1.25, this.pitch + dy * 0.008));
+    });
+    this.wrap.addEventListener('pointerup', () => { this.dragging = false; });
+    this.wrap.addEventListener('pointercancel', () => { this.dragging = false; });
+    this.wrap.addEventListener('wheel', e => {
+      e.preventDefault();
+      this.zoom = Math.max(0.55, Math.min(1.85, this.zoom - e.deltaY * 0.0008));
+    }, { passive: false });
+  }
+
+  setDomain(domain) {
+    if (!DOMAIN_META[domain]) domain = 'circuit';
+    this.domain = domain;
+    const meta = DOMAIN_META[domain];
+    this.params = {};
+    meta.params.forEach(p => { this.params[p.key] = p.val; });
+    this.titleEl.textContent = meta.modelTitle;
+    this.badgeEl.textContent = meta.name;
+    this.renderControls();
+  }
+
+  resetView() {
+    this.yaw = -0.58;
+    this.pitch = 0.42;
+    this.zoom = 1.0;
+    this.autoRotate = true;
+  }
+
+  renderControls() {
+    const meta = DOMAIN_META[this.domain];
+    this.ctrl.innerHTML = '';
+    meta.params.forEach(p => {
+      const grp = document.createElement('div');
+      grp.className = 'slider-group';
+      const lbl = document.createElement('span');
+      lbl.textContent = p.label + ':';
+      const inp = document.createElement('input');
+      inp.type = 'range';
+      inp.min = p.min; inp.max = p.max; inp.step = p.step; inp.value = this.params[p.key];
+      const valEl = document.createElement('span');
+      valEl.className = 'slider-val';
+      valEl.textContent = String(this.params[p.key]);
+      inp.addEventListener('input', () => {
+        this.params[p.key] = parseFloat(inp.value);
+        valEl.textContent = inp.value;
+      });
+      grp.appendChild(lbl);
+      grp.appendChild(inp);
+      grp.appendChild(valEl);
+      this.ctrl.appendChild(grp);
+    });
+  }
+
+  resize() {
+    const rect = this.wrap.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(rect.width * dpr);
+    const h = Math.floor(rect.height * dpr);
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.w = rect.width;
+    this.h = rect.height;
+    return true;
+  }
+
+  project(x, y, z) {
+    const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
+    const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+    const x1 = x * cy - z * sy;
+    const z1 = x * sy + z * cy;
+    const y2 = y * cp - z1 * sp;
+    const z2 = y * sp + z1 * cp;
+    const fov = 560 * this.zoom * (Math.min(this.w, this.h) / 380);
+    const dist = 7.6;
+    const scale = fov / (dist + z2);
+    return { x: this.w * 0.5 + x1 * scale, y: this.h * 0.52 - y2 * scale, z: z2, s: scale };
+  }
+
+  drawLine3D(p1, p2, color, width = 2, dash = []) {
+    const a = this.project(p1[0], p1[1], p1[2]);
+    const b = this.project(p2[0], p2[1], p2[2]);
+    this.ctx.save();
+    this.ctx.beginPath();
+    if (dash.length) this.ctx.setLineDash(dash);
+    this.ctx.moveTo(a.x, a.y);
+    this.ctx.lineTo(b.x, b.y);
+    this.ctx.strokeStyle = color;
+    this.ctx.lineWidth = width;
+    this.ctx.lineCap = 'round';
+    this.ctx.stroke();
+    this.ctx.restore();
+  }
+
+  drawArrow3D(from, to, color, label = '') {
+    const a = this.project(from[0], from[1], from[2]);
+    const b = this.project(to[0], to[1], to[2]);
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    const ang = Math.atan2(b.y - a.y, b.x - a.x);
+    ctx.beginPath();
+    ctx.moveTo(b.x, b.y);
+    ctx.lineTo(b.x - 10 * Math.cos(ang - 0.42), b.y - 10 * Math.sin(ang - 0.42));
+    ctx.lineTo(b.x - 10 * Math.cos(ang + 0.42), b.y - 10 * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    if (label) {
+      ctx.font = 'bold 13px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = color;
+      ctx.fillText(label, b.x + 6, b.y - 4);
+    }
+    ctx.restore();
+  }
+
+  drawSphere3D(pos, radius, colorLight, colorDark, label = '') {
+    const p = this.project(pos[0], pos[1], pos[2]);
+    const r = Math.max(3, radius * p.s);
+    const ctx = this.ctx;
+    const grad = ctx.createRadialGradient(p.x - r * 0.32, p.y - r * 0.32, r * 0.1, p.x, p.y, r);
+    grad.addColorStop(0, colorLight);
+    grad.addColorStop(1, colorDark);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    if (label) {
+      ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, p.x, p.y - r - 6);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  drawQuad3D(pts, fill, stroke = 'rgba(148,163,184,0.35)') {
+    const proj = pts.map(pt => this.project(pt[0], pt[1], pt[2]));
+    const ctx = this.ctx;
+    ctx.beginPath();
+    proj.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+
+  drawBox3D(cx, cy, cz, sx, sy, sz, colorTop, colorSide) {
+    const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+    const faces = [
+      { pts: [[cx-hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]], c: colorTop },
+      { pts: [[cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz+hz],[cx-hx,cy-hy,cz+hz]], c: colorSide },
+      { pts: [[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]], c: colorSide },
+      { pts: [[cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz]], c: colorSide },
+      { pts: [[cx-hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz-hz]], c: colorSide },
+      { pts: [[cx+hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz-hz]], c: colorSide }
+    ];
+    faces.sort((a, b) => {
+      const za = a.pts.reduce((s, p) => s + this.project(p[0], p[1], p[2]).z, 0);
+      const zb = b.pts.reduce((s, p) => s + this.project(p[0], p[1], p[2]).z, 0);
+      return zb - za;
+    });
+    faces.forEach(f => this.drawQuad3D(f.pts, f.c, 'rgba(255,255,255,0.22)'));
+  }
+
+  drawLabel3D(pos, text, color = '#e2e8f0') {
+    const p = this.project(pos[0], pos[1], pos[2]);
+    this.ctx.font = 'bold 12.5px "Microsoft YaHei", sans-serif';
+    this.ctx.fillStyle = color;
+    this.ctx.textAlign = 'center';
+    this.ctx.fillText(text, p.x, p.y);
+    this.ctx.textAlign = 'left';
+  }
+
+  drawFloorGrid(y = -1.6) {
+    for (let i = -3; i <= 3; i++) {
+      this.drawLine3D([i, y, -3], [i, y, 3], 'rgba(148,163,184,0.14)', 1);
+      this.drawLine3D([-3, y, i], [3, y, i], 'rgba(148,163,184,0.14)', 1);
+    }
+  }
+
+  // ---- 7 Domain Renderers ----
+  renderCircuit() {
+    this.drawFloorGrid(-1.1);
+    const E = this.params.E || 12;
+    const R2 = this.params.R2 || 6;
+    const R1 = 4, r = 2;
+    const I = E / (R1 + R2 + r);
+    const U = E - I * r;
+
+    // 3D rectangular wire loop at y = -0.4
+    const pts = [[-2.2,-0.4,-1.4],[2.2,-0.4,-1.4],[2.2,-0.4,1.4],[-2.2,-0.4,1.4]];
+    for (let i = 0; i < 4; i++) {
+      this.drawLine3D(pts[i], pts[(i + 1) % 4], '#38bdf8', 3.5);
+    }
+    // 3D Battery on left edge
+    this.drawBox3D(-2.2, -0.1, 0, 0.55, 0.9, 1.0, '#ef4444', '#b91c1c');
+    this.drawLabel3D([-2.2, 0.65, 0], '电源 E=' + E + 'V', '#fca5a5');
+    // 3D Fixed Resistor R1 on back edge
+    this.drawBox3D(0, -0.25, -1.4, 1.3, 0.45, 0.48, '#f59e0b', '#b45309');
+    this.drawLabel3D([0, 0.3, -1.4], 'R₁ = 4Ω', '#fde68a');
+    // 3D Sliding Rheostat R2 on right/front
+    this.drawBox3D(0, -0.22, 1.4, 2.0, 0.52, 0.52, '#14b8a6', '#0f766e');
+    const sliderX = -0.8 + ((R2 - 2) / 12) * 1.6;
+    this.drawBox3D(sliderX, 0.25, 1.4, 0.28, 0.42, 0.62, '#fbbf24', '#d97706');
+    this.drawLabel3D([sliderX, 0.72, 1.4], '滑片 P (R₂=' + R2 + 'Ω)', '#5eead4');
+
+    // Animated current charge particles along 3D loop
+    const count = 16;
+    const speed = I * 0.45;
+    for (let k = 0; k < count; k++) {
+      const u = ((k / count) + this.t * speed) % 1;
+      const seg = u * 4;
+      const idx = Math.floor(seg) % 4;
+      const frac = seg - Math.floor(seg);
+      const a = pts[idx], b = pts[(idx + 1) % 4];
+      const px = a[0] + (b[0] - a[0]) * frac;
+      const py = a[1] + (b[1] - a[1]) * frac;
+      const pz = a[2] + (b[2] - a[2]) * frac;
+      this.drawSphere3D([px, py, pz], 0.085, '#fef08a', '#f59e0b');
+    }
+    if (this.showVectors) {
+      this.drawArrow3D([-1.2, 0.05, -1.4], [-0.4, 0.05, -1.4], '#fde047', 'I');
+    }
+    this.hud.innerHTML = '总电流 <b>I = ' + I.toFixed(2) + ' A</b> · 路端电压 <b>U = ' + U.toFixed(2) + ' V</b> · 外阻 <b>R外 = ' + (R1 + R2) + ' Ω</b>';
+  }
+
+  renderNewton() {
+    this.drawFloorGrid(-1.6);
+    const deg = this.params.angle || 37;
+    const mu = this.params.mu || 0.25;
+    const rad = deg * Math.PI / 180;
+    const g = 10;
+    const acc = Math.max(0, g * (Math.sin(rad) - mu * Math.cos(rad)));
+
+    // 3D Wedge (inclined plane)
+    const L = 4.2, W = 1.6, base = -1.5;
+    const H = L * Math.sin(rad) * 0.62;
+    const run = L * Math.cos(rad) * 0.62;
+    const x0 = -run / 2, x1 = run / 2;
+    // Inclined top surface
+    this.drawQuad3D([[x0, base + H, -W/2],[x1, base, -W/2],[x1, base, W/2],[x0, base + H, W/2]], 'rgba(56,189,248,0.34)', '#38bdf8');
+    // Front triangle face
+    this.drawQuad3D([[x0, base + H, W/2],[x1, base, W/2],[x0, base, W/2],[x0, base, W/2]], 'rgba(30,64,175,0.45)', '#60a5fa');
+    // Back triangle face
+    this.drawQuad3D([[x0, base + H, -W/2],[x1, base, -W/2],[x0, base, -W/2],[x0, base, -W/2]], 'rgba(30,58,138,0.35)', '#3b82f6');
+    // Vertical back wall
+    this.drawQuad3D([[x0, base + H, -W/2],[x0, base + H, W/2],[x0, base, W/2],[x0, base, -W/2]], 'rgba(51,65,85,0.55)', '#64748b');
+
+    // Sliding block position along slope
+    const sFrac = acc > 0.01 ? ((this.t * 0.28 * Math.sqrt(acc / 4)) % 1) : 0.35;
+    const bx = x0 + (x1 - x0) * (0.18 + 0.65 * sFrac);
+    const by = (base + H) - H * (0.18 + 0.65 * sFrac) + 0.32;
+    this.drawBox3D(bx, by, 0, 0.56, 0.44, 0.56, '#fb923c', '#c2410c');
+
+    if (this.showVectors) {
+      // Gravity mg (straight down)
+      this.drawArrow3D([bx, by, 0], [bx, by - 1.25, 0], '#f87171', 'mg');
+      // Normal force FN (perpendicular to slope)
+      this.drawArrow3D([bx, by, 0], [bx + Math.sin(rad) * 1.05, by + Math.cos(rad) * 1.05, 0], '#4ade80', 'Fₙ');
+      // Friction f (up the slope)
+      this.drawArrow3D([bx, by, 0], [bx - Math.cos(rad) * 0.78, by + Math.sin(rad) * 0.78, 0], '#fbbf24', 'f');
+      // Net acceleration down the slope
+      if (acc > 0.05) {
+        this.drawArrow3D([bx, by + 0.22, 0], [bx + Math.cos(rad) * 0.95, by + 0.22 - Math.sin(rad) * 0.95, 0], '#38bdf8', 'a');
+      }
+    }
+    this.hud.innerHTML = '倾角 <b>θ = ' + deg + '°</b> · 摩擦因数 <b>μ = ' + mu.toFixed(2) + '</b> · 下滑加速度 <b>a = ' + acc.toFixed(2) + ' m/s²</b>' + (acc <= 0.01 ? '（静止平衡）' : '');
+  }
+
+  renderCelestial() {
+    const rRatio = this.params.rRatio || 2.2;
+    const tiltRad = (this.params.tilt || 18) * Math.PI / 180;
+    const r1 = 1.25;
+    const r2 = r1 * rRatio;
+
+    // Draw inner & outer 3D orbits
+    const drawOrbit = (rad, tilt, col) => {
+      const segs = 64;
+      for (let i = 0; i < segs; i++) {
+        const a1 = (i / segs) * Math.PI * 2;
+        const a2 = ((i + 1) / segs) * Math.PI * 2;
+        const p1 = [rad * Math.cos(a1), rad * Math.sin(a1) * Math.sin(tilt), rad * Math.sin(a1) * Math.cos(tilt)];
+        const p2 = [rad * Math.cos(a2), rad * Math.sin(a2) * Math.sin(tilt), rad * Math.sin(a2) * Math.cos(tilt)];
+        this.drawLine3D(p1, p2, col, 1.8);
+      }
+    };
+    drawOrbit(r1, 0, 'rgba(56,189,248,0.65)');
+    drawOrbit(r2, tiltRad, 'rgba(251,191,36,0.55)');
+
+    // Earth in center
+    this.drawSphere3D([0, 0, 0], 0.56, '#60a5fa', '#1e3a8a', '地球 M');
+
+    // Satellite A (inner, faster: omega ~ r^-1.5)
+    const w1 = 1.6;
+    const w2 = w1 / Math.pow(rRatio, 1.5);
+    const a1 = this.t * w1;
+    const a2 = this.t * w2 + 1.2;
+    const sat1 = [r1 * Math.cos(a1), 0, r1 * Math.sin(a1)];
+    const sat2 = [r2 * Math.cos(a2), r2 * Math.sin(a2) * Math.sin(tiltRad), r2 * Math.sin(a2) * Math.cos(tiltRad)];
+
+    this.drawSphere3D(sat1, 0.14, '#7dd3fc', '#0284c7', '近地卫星 A');
+    this.drawSphere3D(sat2, 0.15, '#fde047', '#ca8a04', '外轨卫星 B');
+
+    if (this.showVectors) {
+      this.drawArrow3D(sat1, [sat1[0] * 0.45, sat1[1] * 0.45, sat1[2] * 0.45], '#f87171', 'F引');
+      this.drawArrow3D(sat2, [sat2[0] * 0.65, sat2[1] * 0.65, sat2[2] * 0.65], '#fb923c', 'F引');
+    }
+    const vRatio = Math.sqrt(rRatio);
+    const tRatio = Math.pow(rRatio, 1.5);
+    this.hud.innerHTML = '轨道半径比 <b>r_B/r_A = ' + rRatio.toFixed(1) + '</b> · 线速度比 <b>v_A/v_B = ' + vRatio.toFixed(2) + '</b> · 周期比 <b>T_B/T_A = ' + tRatio.toFixed(2) + '</b>';
+  }
+
+  renderCircular() {
+    this.drawFloorGrid(-1.6);
+    const w = this.params.omega || 2.4;
+    const L = this.params.L || 1.6;
+    const g = 9.8;
+    const cosT = Math.min(0.96, g / (w * w * L));
+    const theta = Math.acos(cosT);
+    const r = L * Math.sin(theta);
+    const yTop = 1.5;
+    const yBall = yTop - L * cosT;
+
+    // Stand pole & pivot
+    this.drawLine3D([0, -1.6, 0], [0, yTop, 0], '#64748b', 3, [6, 4]);
+    this.drawSphere3D([0, yTop, 0], 0.1, '#cbd5e1', '#475569', '悬点 O');
+
+    // Horizontal circular path
+    const segs = 48;
+    for (let i = 0; i < segs; i++) {
+      const a1 = (i / segs) * Math.PI * 2;
+      const a2 = ((i + 1) / segs) * Math.PI * 2;
+      this.drawLine3D([r * Math.cos(a1), yBall, r * Math.sin(a1)], [r * Math.cos(a2), yBall, r * Math.sin(a2)], 'rgba(56,189,248,0.65)', 2);
+    }
+
+    const ang = this.t * w;
+    const bx = r * Math.cos(ang), bz = r * Math.sin(ang);
+    // String
+    this.drawLine3D([0, yTop, 0], [bx, yBall, bz], '#f8fafc', 2.6);
+    this.drawSphere3D([bx, yBall, bz], 0.2, '#fb923c', '#c2410c', 'm');
+
+    if (this.showVectors) {
+      this.drawArrow3D([bx, yBall, bz], [bx, yBall - 0.95, bz], '#f87171', 'mg');
+      this.drawArrow3D([bx, yBall, bz], [bx * 0.25, yBall, bz * 0.25], '#4ade80', 'Fₙ');
+      const vx = -Math.sin(ang) * 0.9, vz = Math.cos(ang) * 0.9;
+      this.drawArrow3D([bx, yBall, bz], [bx + vx, yBall, bz + vz], '#38bdf8', 'v');
+    }
+    this.hud.innerHTML = '摆角 <b>θ = ' + (theta * 180 / Math.PI).toFixed(1) + '°</b> · 圆周半径 <b>r = ' + r.toFixed(2) + ' m</b> · 周期 <b>T = ' + (2 * Math.PI / w).toFixed(2) + ' s</b>';
+  }
+
+  renderEM() {
+    const B = this.params.B || 1.2;
+    const vPar = this.params.pitch || 0.6;
+    const R = 1.4 / B;
+
+    // 3D Uniform Magnetic Field B lines along +Y
+    for (let gx = -1.8; gx <= 1.8; gx += 1.2) {
+      for (let gz = -1.8; gz <= 1.8; gz += 1.2) {
+        this.drawArrow3D([gx, -1.6, gz], [gx, 1.65, gz], 'rgba(56,189,248,0.42)', (gx === 1.8 && gz === 0) ? 'B' : '');
+      }
+    }
+
+    // 3D Helical trajectory
+    const steps = 110;
+    let prev = null;
+    for (let i = 0; i <= steps; i++) {
+      const s = i * 0.14;
+      const px = R * Math.cos(s * B);
+      const pz = R * Math.sin(s * B);
+      const py = -1.4 + (i / steps) * (vPar * 2.1);
+      if (prev) this.drawLine3D(prev, [px, py, pz], '#fbbf24', 2.4);
+      prev = [px, py, pz];
+    }
+
+    // Moving charged particle
+    const prog = (this.t * 0.35) % 1;
+    const s = prog * steps * 0.14;
+    const px = R * Math.cos(s * B);
+    const pz = R * Math.sin(s * B);
+    const py = -1.4 + prog * (vPar * 2.1);
+    this.drawSphere3D([px, py, pz], 0.17, '#fca5a5', '#dc2626', '+q');
+
+    if (this.showVectors) {
+      // Velocity tangent
+      const vx = -Math.sin(s * B) * 0.9, vz = Math.cos(s * B) * 0.9, vy = vPar * 0.5;
+      this.drawArrow3D([px, py, pz], [px + vx, py + vy, pz + vz], '#4ade80', 'v');
+      // Lorentz force pointing to axis
+      this.drawArrow3D([px, py, pz], [px * 0.3, py, pz * 0.3], '#f472b6', 'F洛');
+    }
+    this.hud.innerHTML = '磁感应强度 <b>B = ' + B.toFixed(1) + ' T</b> · 轨道半径 <b>R ∝ 1/B = ' + R.toFixed(2) + '</b> · 螺距 <b>d ∝ v∥/B</b>';
+  }
+
+  renderVibration() {
+    this.drawFloorGrid(-1.7);
+    const r = this.params.freqRatio || 1.0;
+    const zeta = this.params.damping || 0.14;
+    const ampNorm = Math.min(1.15, (2 * zeta) / Math.sqrt(Math.pow(1 - r * r, 2) + Math.pow(2 * zeta * r, 2)));
+    const yDisp = ampNorm * 0.95 * Math.sin(this.t * 3.2 * r);
+
+    // Top vibrating driver beam
+    const yTop = 1.65 + 0.12 * Math.sin(this.t * 3.2 * r);
+    this.drawBox3D(0, yTop, 0, 1.8, 0.18, 0.8, '#38bdf8', '#0284c7');
+    this.drawLabel3D([0, yTop + 0.35, 0], '周期性驱动源 f = ' + r.toFixed(2) + ' f₀', '#7dd3fc');
+
+    // 3D Helical spring coils
+    const yMass = -0.15 + yDisp;
+    const coils = 10, segs = 90;
+    let prev = [0, yTop - 0.1, 0];
+    for (let i = 1; i <= segs; i++) {
+      const f = i / segs;
+      const ang = f * coils * Math.PI * 2;
+      const rad = (i < 5 || i > segs - 5) ? 0.05 : 0.36;
+      const pt = [rad * Math.cos(ang), yTop - 0.1 - f * (yTop - 0.1 - (yMass + 0.35)), rad * Math.sin(ang)];
+      this.drawLine3D(prev, pt, '#e2e8f0', 2.4);
+      prev = pt;
+    }
+
+    // Mass block
+    const isRes = Math.abs(r - 1.0) <= 0.08;
+    this.drawBox3D(0, yMass, 0, 0.72, 0.65, 0.72, isRes ? '#f87171' : '#fb923c', isRes ? '#b91c1c' : '#c2410c');
+
+    // Equilibrium dashed line
+    this.drawLine3D([-1.5, -0.15, 0], [1.5, -0.15, 0], 'rgba(148,163,184,0.45)', 1.5, [5, 4]);
+    if (this.showVectors) {
+      this.drawArrow3D([0.65, yMass, 0], [0.65, yMass - yDisp * 0.85, 0], '#4ade80', 'F回');
+    }
+    this.hud.innerHTML = '频率比 <b>f/f₀ = ' + r.toFixed(2) + '</b> · 相对振幅 <b>A = ' + (ampNorm * 100).toFixed(0) + '%</b> · 状态：<b>' + (isRes ? '发生共振（振幅峰值！）' : '受迫稳定振动') + '</b>';
+  }
+
+  renderWave() {
+    const lam = this.params.wavelength || 4.0;
+    const freq = this.params.freq || 1.2;
+    const k = (2 * Math.PI) / lam;
+    const w = 2 * Math.PI * freq;
+
+    // 3D Wave Surface Grid (nx x nz)
+    const nx = 26, nz = 7;
+    const grid = [];
+    for (let ix = 0; ix <= nx; ix++) {
+      const row = [];
+      const x = -2.8 + (ix / nx) * 5.6;
+      const y = 0.72 * Math.sin(k * x - w * this.t * 0.45);
+      for (let iz = 0; iz <= nz; iz++) {
+        const z = -1.3 + (iz / nz) * 2.6;
+        row.push([x, y, z]);
+      }
+      grid.push(row);
+    }
+    for (let ix = 0; ix < nx; ix++) {
+      for (let iz = 0; iz < nz; iz++) {
+        const yAvg = (grid[ix][iz][1] + grid[ix + 1][iz][1]) * 0.5;
+        const alpha = 0.25 + (yAvg + 0.8) * 0.25;
+        this.drawQuad3D(
+          [grid[ix][iz], grid[ix + 1][iz], grid[ix + 1][iz + 1], grid[ix][iz + 1]],
+          'rgba(56,189,248,' + alpha.toFixed(2) + ')',
+          'rgba(125,211,252,0.45)'
+        );
+      }
+    }
+
+    // Tracked particle at x = 0, z = 0 (moves strictly vertically!)
+    const py = 0.72 * Math.sin(-w * this.t * 0.45);
+    this.drawLine3D([0, -1.1, 0], [0, 1.1, 0], 'rgba(248,113,113,0.5)', 1.8, [4, 4]);
+    this.drawSphere3D([0, py, 0], 0.17, '#fca5a5', '#dc2626', '追踪质点（只上下振）');
+
+    if (this.showVectors) {
+      this.drawArrow3D([-1.4, 1.25, 0], [1.2, 1.25, 0], '#fbbf24', '波传播方向 v');
+      const vy = -0.72 * w * 0.45 * Math.cos(-w * this.t * 0.45);
+      this.drawArrow3D([0, py, 0], [0, py + (vy >= 0 ? 0.65 : -0.65), 0], '#4ade80', 'v质');
+    }
+    this.hud.innerHTML = '波长 <b>λ = ' + lam.toFixed(1) + ' m</b> · 频率 <b>f = ' + freq.toFixed(1) + ' Hz</b> · 波速 <b>v = λf = ' + (lam * freq).toFixed(2) + ' m/s</b>';
+  }
+
+  frame(dt) {
+    if (!this.resize()) return;
+    if (this.playing) this.t += dt;
+    if (this.autoRotate && !this.dragging) this.yaw += dt * 0.22;
+
+    this.ctx.clearRect(0, 0, this.w, this.h);
+    switch (this.domain) {
+      case 'circuit': this.renderCircuit(); break;
+      case 'newton': this.renderNewton(); break;
+      case 'celestial': this.renderCelestial(); break;
+      case 'circular': this.renderCircular(); break;
+      case 'em': this.renderEM(); break;
+      case 'vibration': this.renderVibration(); break;
+      case 'wave': this.renderWave(); break;
+    }
+  }
+}
+
+// ==================== INSTANTIATE TWO 3D VIEWERS ====================
+const ocrViewer = new Physics3DViewer('ocr3dCanvas', 'ocrCanvasWrap', 'ocr3dHud', 'ocr3dControls', 'ocr3dTitle', 'ocr3dBadge');
+const studioViewer = new Physics3DViewer('studio3dCanvas', 'studioCanvasWrap', 'studio3dHud', 'studio3dControls', 'studio3dTitle', 'studio3dBadge');
+
+let lastTime = performance.now();
+function animLoop(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  if (document.getElementById('tabOcr').classList.contains('active')) ocrViewer.frame(dt);
+  if (document.getElementById('tabStudio').classList.contains('active')) studioViewer.frame(dt);
+  requestAnimationFrame(animLoop);
+}
+requestAnimationFrame(animLoop);
+
+// ==================== SKILL 2: OCR HANDOUT & AUTO-3D DETECTION ====================
+let currentOcrDomain = 'circuit';
+let uploadedImgDataUrl = '';
+let uploadedFileName = '';
+
+function detectDomainFromText(text) {
+  let best = currentOcrDomain;
+  let maxScore = 0;
+  for (const [key, meta] of Object.entries(DOMAIN_META)) {
+    let score = 0;
+    meta.keywords.forEach(kw => { if (text.includes(kw)) score += 1; });
+    if (score > maxScore) { maxScore = score; best = key; }
+  }
+  return best;
+}
+
+function loadDomainPreset(domain) {
+  currentOcrDomain = domain;
+  const meta = DOMAIN_META[domain];
+  document.getElementById('ocrTitleInput').value = meta.sampleTitle;
+  document.getElementById('ocrTextInput').value = meta.sampleText;
+  document.querySelectorAll('#domainChips .chip').forEach(c => c.classList.toggle('active', c.dataset.domain === domain));
+  ocrViewer.setDomain(domain);
+  renderHandout(meta.sampleTitle, meta.sampleText, domain);
+}
+
+function renderHandout(title, stemText, domain) {
+  const meta = DOMAIN_META[domain];
+  const imgBlock = uploadedImgDataUrl
+    ? '<div style="text-align:center;margin:10px 0;"><img src="' + uploadedImgDataUrl + '" alt="上传试题原图" style="max-width:100%;max-height:240px;border:1px solid #cbd5e1;border-radius:8px;"/></div>'
+    : '';
+  const ansRows = meta.answerQuick.map(r => '<tr><td><b>' + escapeHtml(r.q) + '</b></td><td style="color:#1d4ed8;font-weight:800;">' + escapeHtml(r.ans) + '</td></tr>').join('');
+  const stepLines = meta.steps.map(s => '<p style="margin-bottom:6px;">' + escapeHtml(s) + '</p>').join('');
+  const kpTags = meta.kp.map(k => '<span class="tag" style="margin-right:6px;">' + escapeHtml(k) + '</span>').join('');
+
+  document.getElementById('handoutPreview').innerHTML =
+    '<div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">' +
+      '<h3 style="font-size:20px;font-weight:900;">' + escapeHtml(title) + '</h3>' +
+      '<div style="font-size:12.5px;color:#475569;margin-top:4px;">班级：__________　姓名：__________　情境模块：' + meta.name + '</div>' +
+    '</div>' +
+    '<div class="h-q-part">' +
+      '<div class="h-sec-title">第一部分：原题汇编</div>' +
+      imgBlock +
+      '<div style="white-space:pre-line;padding:6px 4px;">' + escapeHtml(stemText) + '</div>' +
+    '</div>' +
+    '<div class="h-ans-part">' +
+      '<div class="h-sec-title ans">第二部分：答案速查表</div>' +
+      '<table class="h-table"><thead><tr><th style="width:30%;">题号 / 小问</th><th>参考答案</th></tr></thead><tbody>' + ansRows + '</tbody></table>' +
+    '</div>' +
+    '<div class="h-sol-part">' +
+      '<div class="h-sec-title sol">第三部分：详细分步解析</div>' +
+      '<div style="margin-bottom:8px;">' + kpTags + '</div>' +
+      '<p style="margin-bottom:8px;"><b>【思路点拨】</b>' + escapeHtml(meta.idea) + '</p>' +
+      stepLines +
+      '<div class="h-pitfall"><b>【易错提醒】</b>' + escapeHtml(meta.pitfall) + '</div>' +
+    '</div>';
+}
+
+// OCR Upload Handling
+const ocrDrop = document.getElementById('ocrDropzone');
+const ocrFile = document.getElementById('ocrFileInput');
+ocrDrop.addEventListener('click', () => ocrFile.click());
+ocrDrop.addEventListener('dragover', e => { e.preventDefault(); ocrDrop.classList.add('drag'); });
+ocrDrop.addEventListener('dragleave', () => ocrDrop.classList.remove('drag'));
+ocrDrop.addEventListener('drop', e => {
+  e.preventDefault(); ocrDrop.classList.remove('drag');
+  if (e.dataTransfer.files[0]) handleOcrFile(e.dataTransfer.files[0]);
+});
+ocrFile.addEventListener('change', e => { if (e.target.files[0]) handleOcrFile(e.target.files[0]); });
+
+function handleOcrFile(file) {
+  uploadedFileName = file.name;
+  const previewWrap = document.getElementById('ocrUploadPreview');
+  const previewImg = document.getElementById('ocrPreviewImg');
+  const metaEl = document.getElementById('ocrUploadMeta');
+  const detected = detectDomainFromText(file.name + ' ' + document.getElementById('ocrTextInput').value);
+
+  if (file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      uploadedImgDataUrl = ev.target.result;
+      previewImg.src = uploadedImgDataUrl;
+      previewImg.style.display = 'block';
+      previewWrap.style.display = 'block';
+      metaEl.textContent = '已导入图片：' + file.name + '（已自动匹配 3D 情境：' + DOMAIN_META[detected].name + '）';
+      currentOcrDomain = detected;
+      document.querySelectorAll('#domainChips .chip').forEach(c => c.classList.toggle('active', c.dataset.domain === detected));
+      ocrViewer.setDomain(detected);
+      renderHandout(document.getElementById('ocrTitleInput').value, document.getElementById('ocrTextInput').value, detected);
+      showToast('图片已载入并匹配 3D 立体模型：' + DOMAIN_META[detected].name);
+    };
+    reader.readAsDataURL(file);
+  } else {
+    uploadedImgDataUrl = '';
+    previewImg.style.display = 'none';
+    previewWrap.style.display = 'block';
+    metaEl.textContent = '已导入文档：' + file.name;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const txt = String(ev.target.result || '').slice(0, 3000);
+      if (txt.trim() && !file.name.endsWith('.pdf') && !file.name.endsWith('.docx')) {
+        document.getElementById('ocrTextInput').value = txt;
+      }
+      const d2 = detectDomainFromText(file.name + ' ' + txt);
+      currentOcrDomain = d2;
+      document.querySelectorAll('#domainChips .chip').forEach(c => c.classList.toggle('active', c.dataset.domain === d2));
+      ocrViewer.setDomain(d2);
+      renderHandout(file.name.replace(/\.[^.]+$/, ''), document.getElementById('ocrTextInput').value, d2);
+      showToast('已导入文件并生成讲义与 3D 情境模型');
+    };
+    reader.readAsText(file);
+  }
+}
+
+document.querySelectorAll('#domainChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    uploadedImgDataUrl = '';
+    document.getElementById('ocrUploadPreview').style.display = 'none';
+    loadDomainPreset(btn.dataset.domain);
+    showToast('已切换 3D 物理模型与典例：' + DOMAIN_META[btn.dataset.domain].name);
+  });
+});
+
+document.getElementById('btnAnalyzeOcr').addEventListener('click', () => {
+  const title = document.getElementById('ocrTitleInput').value.trim() || '物理习题解析讲义';
+  const text = document.getElementById('ocrTextInput').value.trim();
+  const detected = detectDomainFromText(title + ' ' + text + ' ' + uploadedFileName);
+  currentOcrDomain = detected;
+  document.querySelectorAll('#domainChips .chip').forEach(c => c.classList.toggle('active', c.dataset.domain === detected));
+  ocrViewer.setDomain(detected);
+  renderHandout(title, text || DOMAIN_META[detected].sampleText, detected);
+  showToast('已识别为【' + DOMAIN_META[detected].name + '】，同步刷新 3D 立体模型与解析讲义');
+});
+
+document.querySelectorAll('[data-hmode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-hmode]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const box = document.getElementById('handoutPreview');
+    box.classList.remove('mode-q', 'mode-s');
+    if (btn.dataset.hmode === 'q') box.classList.add('mode-q');
+    if (btn.dataset.hmode === 's') box.classList.add('mode-s');
+  });
+});
+
+document.getElementById('btnPrintHandout').addEventListener('click', () => window.print());
+
+document.getElementById('btnExportHandout').addEventListener('click', () => {
+  const title = document.getElementById('ocrTitleInput').value.trim() || '物理学生解析讲义';
+  const bodyHtml = document.getElementById('handoutPreview').innerHTML;
+  const out = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>' + escapeHtml(title) + '</title><style>body{font-family:"Microsoft YaHei",sans-serif;max-width:820px;margin:24px auto;padding:0 18px;line-height:1.7;color:#0f172a}.h-sec-title{font-weight:900;padding:5px 12px;border-left:4px solid #1d4ed8;background:#eff6ff;margin:16px 0 10px}.h-table{width:100%;border-collapse:collapse}.h-table th,.h-table td{border:1px solid #94a3b8;padding:8px;text-align:center}.h-pitfall{margin-top:8px;padding:8px 12px;border-left:3px solid #dc2626;background:#fef2f2}.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:12px;font-weight:700}@page{size:A4;margin:14mm}</style></head><body>' + bodyHtml + '</body></html>';
+  downloadFile(title + '_解析讲义.html', out);
+  showToast('已导出可离线打印的 A4 学生解析讲义 HTML');
+});
+
+// 3D Toolbar Controls (OCR & Studio)
+function wire3DButtons(viewer, playId, rotId, vecId, resetId) {
+  const bPlay = document.getElementById(playId);
+  const bRot = document.getElementById(rotId);
+  const bVec = document.getElementById(vecId);
+  const bReset = document.getElementById(resetId);
+  bPlay.addEventListener('click', () => {
+    viewer.playing = !viewer.playing;
+    bPlay.classList.toggle('active', viewer.playing);
+  });
+  bRot.addEventListener('click', () => {
+    viewer.autoRotate = !viewer.autoRotate;
+    bRot.classList.toggle('active', viewer.autoRotate);
+  });
+  bVec.addEventListener('click', () => {
+    viewer.showVectors = !viewer.showVectors;
+    bVec.classList.toggle('active', viewer.showVectors);
+  });
+  bReset.addEventListener('click', () => {
+    viewer.resetView();
+    bRot.classList.add('active');
+  });
+}
+wire3DButtons(ocrViewer, 'btnOcrPlay', 'btnOcrAutoRot', 'btnOcrVec', 'btnOcrReset');
+wire3DButtons(studioViewer, 'btnStudioPlay', 'btnStudioAutoRot', 'btnStudioVec', 'btnStudioReset');
+
+document.querySelectorAll('#studioDomainChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#studioDomainChips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    studioViewer.setDomain(btn.dataset.sdomain);
+  });
+});
+
+document.getElementById('btnStudioFull').addEventListener('click', () => {
+  const wrap = document.getElementById('studioCanvasWrap');
+  if (!document.fullscreenElement) wrap.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+});
+
+// ==================== SKILL 1: CLASSROOM HTML PPT GENERATOR ====================
+const PRESET_LESSON = `# 情境导入：青铜鱼洗喷水之谜
+古代青铜“鱼洗”倒满清水后，用手掌有节奏地摩擦双侧盆耳，盆体剧烈振动并溅起层层水花。
+核心问题：为什么只有达到特定摩擦节奏时水花才最高？
+
+# 一、阻尼振动与固有频率
+- 自由振动：仅由系统自身性质决定固有周期 T₀ 与固有频率 f₀，与振幅无关。
+- 阻尼振动：受阻力作用振幅逐渐减小，但振动周期和频率保持不变。
+- 能量衰减方式：① 克服摩擦转内能；② 向周围介质辐射能量。
+
+# 二、受迫振动与共振规律
+- 驱动力：周期性作用于振动系统的外力。
+- 频率规律：稳定后受迫振动频率总等于驱动力频率 f驱，与固有频率 f₀ 无关。
+- 共振条件：f驱 = f₀ 时受迫振动振幅达到最大值。
+
+Q: 1.（单选）曲轴上悬挂一弹簧振子，自由振动测得固有频率为 2 Hz。现匀速转动摇把，转速为 240 r/min，当弹簧振子振动稳定后，它的振动周期为（  ）
+A. 1/2 s    B. 1/4 s    C. 2 s    D. 4 s
+解: 审题关键：2 Hz 是固有频率（干扰项），受迫振动周期仅取决于驱动力周期。|分步计算：摇把频率 f驱 = 240/60 = 4 Hz，故周期 T = 1/4 s。|答案结论：选 B。
+
+Q: 2.（多选）普通钢轨长 12.6 m，列车固有周期为 0.315 s，车轮经过接缝受周期性冲击。下列说法正确的是（  ）
+A. 危险速率为 40 m/s    B. 过桥减速为防列车共振    C. 列车振动频率恒等于固有频率    D. 增加钢轨长度利于高速运行
+解: 危险车速计算：v = l / T₀ = 12.6 / 0.315 = 40 m/s，A 正确；增大 l 可提高危险车速，D 正确。|易错辨析：过桥减速是为了防止“桥梁”发生共振，B 错；列车振动频率随车速变化，C 错。|答案结论：选 A、D。`;
+
+const PRESET_EXAM = `Q: 1.（单选）质量 2 kg 物块沿倾角 37° 斜面下滑，μ = 0.25，g = 10 m/s²，物块下滑加速度为（  ）
+A. 2 m/s²    B. 4 m/s²    C. 6 m/s²    D. 8 m/s²
+解: 正交分解：垂直斜面 Fₙ = mg cos37° = 16 N，摩擦力 f = μFₙ = 4 N。|牛顿第二定律：a = (mg sin37° - f) / m = (12 - 4) / 2 = 4 m/s²。|答案结论：选 B。
+
+Q: 2.（单选）两卫星绕地球做匀速圆周运动，轨道半径之比 r₁ : r₂ = 1 : 4，则周期之比 T₁ : T₂ 为（  ）
+A. 1 : 2    B. 1 : 4    C. 1 : 8    D. 1 : 16
+解: 开普勒第三定律：T² ∝ r³，故 T₁ / T₂ = √((1/4)³) = 1 / 8。|答案结论：选 C。
+
+Q: 3.（多选）闭合电路中电源电动势 E = 12 V，内阻 r = 2 Ω，外电阻增大时，下列说法正确的是（  ）
+A. 干路电流减小    B. 路端电压增大    C. 内电压增大    D. 电源总功率增大
+解: 闭合电路欧姆定律：R外 增大 → I = E/(R外+r) 减小（A 正确）→ 内电压 Ir 减小（C 错）→ 路端电压 U = E - Ir 增大（B 正确）。|答案结论：选 A、B。`;
+
+let pptSlides = [];
+let pptIndex = 0;
+let pptPenColor = null;
+let pptDrawing = false;
+
+function parsePptSource(title, raw, mode) {
+  const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+  const out = [{
+    type: 'cover',
+    title: title,
+    sub: '共 ' + blocks.length + ' 个核心教学模块 · 支持同页左右分栏讲题与白板批注'
+  }];
+  blocks.forEach((blk, idx) => {
+    const isQ = blk.startsWith('Q:') || blk.startsWith('Q：') || mode === 'exam';
+    if (isQ) {
+      const clean = blk.replace(/^Q[:：]\s*/, '');
+      const parts = clean.split(/\n解[:：]\s*/);
+      const qStem = parts[0].trim();
+      const stepsRaw = (parts[1] || '思路分析：结合核心物理模型列式求解。|答案结论：请点击核对。').split('|').map(s => s.trim()).filter(Boolean);
+      out.push({ type: 'problem', title: '精讲题目 ' + (idx + 1), stem: qStem, steps: stepsRaw });
+    } else {
+      const lines = blk.split('\n').map(l => l.trim()).filter(Boolean);
+      const heading = lines[0].replace(/^#+\s*/, '');
+      const body = lines.slice(1);
+      out.push({ type: 'concept', title: heading, points: body.length ? body : [heading] });
+    }
+  });
+  return out;
+}
+
+function renderPptSlide() {
+  if (!pptSlides.length) return;
+  const s = pptSlides[pptIndex];
+  const vp = document.getElementById('pptViewport');
+  if (s.type === 'cover') {
+    vp.innerHTML =
+      '<div style="margin:auto;text-align:center;max-width:680px;">' +
+        '<span class="tag" style="font-size:13px;padding:4px 14px;">离线课堂 HTML 幻灯片</span>' +
+        '<h1 style="font-size:32px;font-weight:900;margin:18px 0 12px;">' + escapeHtml(s.title) + '</h1>' +
+        '<p style="color:var(--muted);font-size:16px;">' + escapeHtml(s.sub) + '</p>' +
+      '</div>';
+  } else if (s.type === 'concept') {
+    const items = s.points.map(p => '<div class="ppt-qbox" style="margin-bottom:10px;font-size:16px;">' + escapeHtml(p.replace(/^[-•]\s*/, '')) + '</div>').join('');
+    vp.innerHTML = '<div class="ppt-slide-title"><span class="tag teal">知识精讲</span>' + escapeHtml(s.title) + '</div><div>' + items + '</div>';
+  } else {
+    const stepCards = s.steps.map((st, i) =>
+      '<div class="ppt-step" data-pstep="' + i + '">' +
+        '<div class="ppt-step-h"><span>步骤 ' + (i + 1) + '</span><span class="tag">点击展开</span></div>' +
+        '<div class="ppt-step-b">' + escapeHtml(st) + '</div>' +
+      '</div>'
+    ).join('');
+    vp.innerHTML =
+      '<div class="ppt-slide-title"><span class="tag amber">同页左右分栏讲题</span>' + escapeHtml(s.title) + '</div>' +
+      '<div class="ppt-split">' +
+        '<div class="ppt-qbox" style="white-space:pre-line;font-size:16px;font-weight:700;">' + escapeHtml(s.stem) + '</div>' +
+        '<div>' + stepCards + '</div>' +
+      '</div>';
+    vp.querySelectorAll('.ppt-step').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('open'));
+    });
+  }
+  document.getElementById('pptPageLabel').textContent = (pptIndex + 1) + ' / ' + pptSlides.length;
+  document.getElementById('pptSlideJump').value = String(pptIndex);
+  clearPptPen();
+}
+
+function buildPpt() {
+  const title = document.getElementById('pptTitleInput').value.trim() || '课堂教学 PPT';
+  const raw = document.getElementById('pptSourceInput').value.trim();
+  const mode = document.getElementById('pptModeSelect').value;
+  pptSlides = parsePptSource(title, raw || PRESET_LESSON, mode);
+  pptIndex = 0;
+  const sel = document.getElementById('pptSlideJump');
+  sel.innerHTML = pptSlides.map((s, i) => '<option value="' + i + '">' + (i + 1) + '. ' + escapeHtml(s.title.slice(0, 18)) + '</option>').join('');
+  renderPptSlide();
+}
+
+document.getElementById('btnBuildPpt').addEventListener('click', () => { buildPpt(); showToast('已生成 ' + pptSlides.length + ' 页课堂 PPT'); });
+document.getElementById('btnPptPrev').addEventListener('click', () => { if (pptIndex > 0) { pptIndex--; renderPptSlide(); } });
+document.getElementById('btnPptNext').addEventListener('click', () => { if (pptIndex < pptSlides.length - 1) { pptIndex++; renderPptSlide(); } });
+document.getElementById('pptSlideJump').addEventListener('change', e => { pptIndex = Number(e.target.value); renderPptSlide(); });
+
+document.getElementById('btnPptRevealNext').addEventListener('click', () => {
+  const cards = document.querySelectorAll('#pptViewport .ppt-step');
+  for (const c of cards) { if (!c.classList.contains('open')) { c.classList.add('open'); return; } }
+});
+document.getElementById('btnPptToggleAll').addEventListener('click', () => {
+  const cards = Array.from(document.querySelectorAll('#pptViewport .ppt-step'));
+  const anyClosed = cards.some(c => !c.classList.contains('open'));
+  cards.forEach(c => c.classList.toggle('open', anyClosed));
+});
+document.getElementById('btnPptTheme').addEventListener('click', e => {
+  const st = document.getElementById('pptStage');
+  st.classList.toggle('dark');
+  e.target.classList.toggle('active', st.classList.contains('dark'));
+});
+document.getElementById('btnPptFull').addEventListener('click', () => {
+  const st = document.getElementById('pptStage');
+  if (!document.fullscreenElement) st.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+});
+
+// PPT Whiteboard Pen
+const pptCanvas = document.getElementById('pptDrawCanvas');
+const pptCtx = pptCanvas.getContext('2d');
+function resizePptCanvas() {
+  const r = document.getElementById('pptStage').getBoundingClientRect();
+  if (r.width > 10 && r.height > 10) { pptCanvas.width = r.width; pptCanvas.height = r.height; }
+}
+function clearPptPen() { pptCtx.clearRect(0, 0, pptCanvas.width, pptCanvas.height); }
+function setPptPen(color) {
+  resizePptCanvas();
+  pptPenColor = (pptPenColor === color) ? null : color;
+  pptCanvas.classList.toggle('active', !!pptPenColor);
+  document.getElementById('btnPptPenRed').classList.toggle('active', pptPenColor === '#dc2626');
+  document.getElementById('btnPptPenBlue').classList.toggle('active', pptPenColor === '#2563eb');
+}
+document.getElementById('btnPptPenRed').addEventListener('click', () => setPptPen('#dc2626'));
+document.getElementById('btnPptPenBlue').addEventListener('click', () => setPptPen('#2563eb'));
+document.getElementById('btnPptClearPen').addEventListener('click', clearPptPen);
+
+pptCanvas.addEventListener('pointerdown', e => {
+  if (!pptPenColor) return;
+  pptDrawing = true; pptCanvas.setPointerCapture(e.pointerId);
+  const r = pptCanvas.getBoundingClientRect();
+  pptCtx.beginPath(); pptCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+  pptCtx.strokeStyle = pptPenColor; pptCtx.lineWidth = 3.5; pptCtx.lineCap = 'round';
+});
+pptCanvas.addEventListener('pointermove', e => {
+  if (!pptDrawing) return;
+  const r = pptCanvas.getBoundingClientRect();
+  pptCtx.lineTo(e.clientX - r.left, e.clientY - r.top); pptCtx.stroke();
+});
+pptCanvas.addEventListener('pointerup', () => { pptDrawing = false; });
+
+// PPT Presets & File Import
+document.getElementById('btnPresetLesson').addEventListener('click', e => {
+  document.getElementById('btnPresetLesson').classList.add('active');
+  document.getElementById('btnPresetExam').classList.remove('active');
+  document.getElementById('pptTitleInput').value = '2.6 受迫振动 共振（课堂教学PPT）';
+  document.getElementById('pptSourceInput').value = PRESET_LESSON;
+  buildPpt();
+});
+document.getElementById('btnPresetExam').addEventListener('click', () => {
+  document.getElementById('btnPresetExam').classList.add('active');
+  document.getElementById('btnPresetLesson').classList.remove('active');
+  document.getElementById('pptTitleInput').value = '高二物理阶段小测讲评课件';
+  document.getElementById('pptSourceInput').value = PRESET_EXAM;
+  buildPpt();
+});
+
+const pptDrop = document.getElementById('pptDropzone');
+const pptFile = document.getElementById('pptFileInput');
+pptDrop.addEventListener('click', () => pptFile.click());
+pptDrop.addEventListener('dragover', e => { e.preventDefault(); pptDrop.classList.add('drag'); });
+pptDrop.addEventListener('dragleave', () => pptDrop.classList.remove('drag'));
+pptDrop.addEventListener('drop', e => {
+  e.preventDefault(); pptDrop.classList.remove('drag');
+  if (e.dataTransfer.files[0]) readPptFile(e.dataTransfer.files[0]);
+});
+pptFile.addEventListener('change', e => { if (e.target.files[0]) readPptFile(e.target.files[0]); });
+function readPptFile(file) {
+  const r = new FileReader();
+  r.onload = ev => {
+    document.getElementById('pptTitleInput').value = file.name.replace(/\.[^.]+$/, '');
+    document.getElementById('pptSourceInput').value = String(ev.target.result || '');
+    buildPpt();
+    showToast('已导入教案/试卷并生成 ' + pptSlides.length + ' 页课件');
+  };
+  r.readAsText(file);
+}
+
+document.getElementById('btnExportPpt').addEventListener('click', () => {
+  const title = document.getElementById('pptTitleInput').value.trim() || '课堂教学PPT';
+  const slidesJson = JSON.stringify(pptSlides).replace(/</g, '\\u003c');
+  const standalone = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>' + escapeHtml(title) + '</title><style>body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;display:flex;flex-direction:column;height:100vh}.stage{flex:1;margin:16px;background:#fff;border-radius:16px;padding:32px 44px;overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.08)}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:18px;font-size:20px;white-space:pre-line}.step{background:#f8fafc;border:1.5px solid #cbd5e1;border-left:5px solid #1d4ed8;border-radius:10px;margin-bottom:12px;cursor:pointer}.sh{padding:12px 16px;font-weight:800}.sb{display:none;padding:12px 16px;border-top:1px dashed #cbd5e1;font-size:19px}.step.open .sb{display:block}.bar{padding:12px 24px;background:#fff;border-top:1.5px solid #cbd5e1;display:flex;justify-content:space-between;align-items:center}button{padding:8px 16px;border-radius:8px;border:1.5px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer;margin-right:8px}</style></head><body><div class="stage" id="st"></div><div class="bar"><div><button onclick="go(i-1)">上一页</button><button onclick="go(i+1)">下一页</button><button onclick="document.querySelectorAll(\'.step\').forEach(x=>x.classList.toggle(\'open\'))">显示/隐藏解析</button></div><span id="pg"></span></div><script>const S=' + slidesJson + ';let i=0;function go(n){if(n<0||n>=S.length)return;i=n;const s=S[i],el=document.getElementById("st");if(s.type==="cover")el.innerHTML="<h1 style=\\"text-align:center;margin-top:14%\\">"+s.title+"</h1><p style=\\"text-align:center;color:#475569\\">"+s.sub+"</p>";else if(s.type==="concept")el.innerHTML="<h2>"+s.title+"</h2>"+s.points.map(p=>"<div class=box style=\\"margin-bottom:12px\\">"+p+"</div>").join("");else el.innerHTML="<h2>"+s.title+"</h2><div class=split><div class=box>"+s.stem+"</div><div>"+s.steps.map((x,k)=>"<div class=step onclick=\\"this.classList.toggle(\'open\')\\"><div class=sh>步骤 "+(k+1)+"（点击展开）</div><div class=sb>"+x+"</div></div>").join("")+"</div></div>";document.getElementById("pg").textContent=(i+1)+" / "+S.length;}document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1);});go(0);<\/script></body></html>';
+  downloadFile(title + '.html', standalone);
+  showToast('已导出可离线全屏播放的课堂 HTML PPT');
+});
+
+// ==================== TOP TAB SWITCHING ====================
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'tabPpt') resizePptCanvas();
+  });
+});
+
+// ==================== INIT ====================
+document.getElementById('pptSourceInput').value = PRESET_LESSON;
+loadDomainPreset('circuit');
+buildPpt();
+
+// ==================== TAB 4: DEEPTUTOR HYBRID ENGINE ====================
+const DT_PATHS = {
+  circuit: {
+    steps: [
+      { t: '步骤 1 · 建构闭合电路立体模型', d: '区分内电路（电源内部 r）与外电路（R₁、R₂），明确干路电流与路端电压的空间对应关系。' },
+      { t: '步骤 2 · 掌握闭合电路欧姆定律', d: '熟练写出 I = E / (R外 + r) 与 U = E - Ir，理解外阻增大时路端电压随之增大的内在逻辑。' },
+      { t: '步骤 3 · 动态电路“串反并同”速判', d: '以滑动变阻器阻值变化为源头，快速判断各支路电流、电压及电源输出功率的变化趋势。' },
+      { t: '步骤 4 · 实验与故障迁移训练', d: '结合 U-I 图像斜率（内阻 r）与纵截距（电动势 E），排查断路与短路故障。' }
+    ],
+    quizzes: [
+      { diff: 'basic', tag: '基础夯实', q: '电源电动势 E = 6 V，内阻 r = 1 Ω，外接 R = 5 Ω 电阻，则路端电压为（  ）\nA. 1 V   B. 5 V   C. 6 V   D. 4 V', ans: '选 B。I = 6 / (5 + 1) = 1 A，路端电压 U = IR = 5 V。' },
+      { diff: 'mid', tag: '高考中档', q: '闭合电路中，外电阻 R 从小于内阻 r 逐渐增大到大于 r，电源输出功率的变化情况是（  ）\nA. 一直增大   B. 一直减小   C. 先增大后减小   D. 先减小后增大', ans: '选 C。当 R = r 时电源输出功率最大（Pmax = E² / 4r），故先增大后减小。' },
+      { diff: 'hard', tag: '压轴拓展', q: '（变式计算）若将 R₂ 从 6 Ω 调至 2 Ω（E = 12 V, r = 2 Ω, R₁ = 4 Ω），求电源效率 η 的变化量。', ans: 'η = R外 / (R外 + r)。调前 η₁ = 10/12 ≈ 83.3%，调后 η₂ = 6/8 = 75.0%，效率降低了 8.3%。' }
+    ]
+  },
+  newton: {
+    steps: [
+      { t: '步骤 1 · 隔离法与受力图规范', d: '按“一重二弹三摩擦四其他”顺序画出 3D 受力矢量，杜绝凭空多画“下滑力”。' },
+      { t: '步骤 2 · 沿斜面正交分解', d: '将重力分解为沿斜面向下的 mg sinθ 与垂直斜面的 mg cosθ，建立动力学方程。' },
+      { t: '步骤 3 · 临界自锁条件分析', d: '比较 tanθ 与 μ 的大小：当 μ ≥ tanθ 时静止释放不会下滑。' },
+      { t: '步骤 4 · 传送带与板块模型迁移', d: '重点追踪共速瞬间摩擦力方向是否突变，分段列牛顿第二定律求解。' }
+    ],
+    quizzes: [
+      { diff: 'basic', tag: '基础夯实', q: '质量 2 kg 物体在光滑倾角 30° 斜面上由静止下滑（g = 10 m/s²），加速度为（  ）\nA. 2.5 m/s²   B. 5 m/s²   C. 8.66 m/s²   D. 10 m/s²', ans: '选 B。光滑斜面无摩擦，a = g sin30° = 5 m/s²。' },
+      { diff: 'mid', tag: '高考中档', q: '若滑块以初速度 v₀ 冲上倾角 θ 粗糙斜面，上滑加速度 a₁ 与下滑加速度 a₂ 的大小关系为（  ）\nA. a₁ > a₂   B. a₁ = a₂   C. a₁ < a₂   D. 无法确定', ans: '选 A。上滑时摩擦力沿斜面向下，a₁ = g(sinθ + μcosθ)；下滑时 a₂ = g(sinθ - μcosθ)，故 a₁ > a₂。' },
+      { diff: 'hard', tag: '压轴拓展', q: '（变式）倾角 37° 斜面上质量 2 kg 滑块 μ = 0.25，若要使其沿斜面匀速上滑，需沿斜面施加多大推力 F？', ans: '匀速上滑受力平衡：F = mg sin37° + μmg cos37° = 12 + 4 = 16 N。' }
+    ]
+  },
+  celestial: {
+    steps: [
+      { t: '步骤 1 · 黄金代换与中心天体质量', d: '掌握 GM = gR² 与万有引力提供向心力 GMm/r² = mv²/r = mω²r = m(4π²/T²)r。' },
+      { t: '步骤 2 · 高轨低速大周期规律', d: '利用 3D 双轨道模型直观对比内轨与外轨的 v、ω、a、T 大小关系。' },
+      { t: '步骤 3 · 同步卫星五大定值', d: '定轨道平面（赤道上方）、定高度、定周期（24 h）、定线速度、定角速度。' },
+      { t: '步骤 4 · 霍曼变轨与能量守恒', d: '近地点加速离心升轨，远地点再次加速圆化；比较切点加速度只看轨道半径。' }
+    ],
+    quizzes: [
+      { diff: 'basic', tag: '基础夯实', q: '第一宇宙速度 7.9 km/s 是人造地球卫星的（  ）\nA. 最小发射速度、最大环绕速度   B. 最大发射速度、最小环绕速度', ans: '选 A。发射速度至少 7.9 km/s 才能不落回地面，而近地轨道半径最小故环绕速度最大。' },
+      { diff: 'mid', tag: '高考中档', q: '两卫星轨道半径之比为 1 : 9，则它们的向心加速度之比 a₁ : a₂ 为（  ）\nA. 3 : 1   B. 9 : 1   C. 81 : 1   D. 1 : 81', ans: '选 C。由 a = GM / r² 知 a₁ / a₂ = (r₂ / r₁)² = 81 : 1。' },
+      { diff: 'hard', tag: '压轴拓展', q: '（变式）同步卫星轨道半径约 6.6 R地，求其线速度与第一宇宙速度之比（保留两位有效数字）。', ans: 'v同 / v₁ = √(R地 / 6.6 R地) ≈ 0.39，即约 3.1 km/s。' }
+    ]
+  },
+  circular: {
+    steps: [
+      { t: '步骤 1 · 确定圆心与轨道平面', d: '在 3D 空间中先找圆周所在平面与圆心位置，再沿半径方向合成向心力。' },
+      { t: '步骤 2 · 圆锥摆模型定量推导', d: '牢记 Fₙ = mg tanθ，周期 T = 2π√(h/g) 仅由悬点到圆面竖直高度 h 决定。' },
+      { t: '步骤 3 · 水平转盘静摩擦临界', d: '最大静摩擦力提供最大向心力：μmg = mω²r，外圈物体先发生相对滑动。' },
+      { t: '步骤 4 · 竖直面圆周最高点临界', d: '区分“轻绳/内轨模型”（v ≥ √(gR)）与“轻杆/管道模型”（v ≥ 0）。' }
+    ],
+    quizzes: [
+      { diff: 'basic', tag: '基础夯实', q: '两圆锥摆摆长不同但悬点与圆周平面高度 h 相同，则它们的转动周期（  ）\nA. 摆长长的周期大   B. 摆长短的周期大   C. 周期相同', ans: '选 C。T = 2π√(h/g)，只与高度 h 有关。' },
+      { diff: 'mid', tag: '高考中档', q: '圆锥摆角速度增大时，细绳与竖直方向夹角 θ 及绳拉力 T 将（  ）\nA. θ 增大，T 增大   B. θ 增大，T 不变   C. θ 减小，T 增大', ans: '选 A。cosθ = g/(ω²L) 减小故 θ 增大，T = mg/cosθ 随之增大。' },
+      { diff: 'hard', tag: '压轴拓展', q: '（变式）轻绳长 L = 1.0 m，小球质量 0.5 kg，当圆锥摆角速度 ω = 5 rad/s 时（g = 10 m/s²），求绳拉力 T。', ans: '由 T sinθ = mω²(L sinθ) 直接得 T = mω²L = 0.5 × 25 × 1.0 = 12.5 N。' }
+    ]
+  },
+  em: {
+    steps: [
+      { t: '步骤 1 · 左手定则 3D 空间判定', d: '磁感线穿掌心，四指指正电荷运动方向，拇指即为洛伦兹力方向（负电荷反向）。' },
+      { t: '步骤 2 · 找圆心、定半径、算时间', d: 'R = mv/(qB)，T = 2πm/(qB)，运动时间 t = (θ/2π)T 与速率无关。' },
+      { t: '步骤 3 · 斜入射 3D 螺旋运动分解', d: '垂直分量做匀速圆周，平行分量做匀速直线，螺距 d = v∥T。' },
+      { t: '步骤 4 · 边界磁场与放缩圆/旋转圆', d: '动态分析粒子射出有界磁场的临界相切条件与最小磁场面积。' }
+    ],
+    quizzes: [
+      { diff: 'basic', tag: '基础夯实', q: '带电粒子垂直进入匀强磁场做匀速圆周运动，若入射速率加倍，则（  ）\nA. 半径加倍，周期加倍   B. 半径加倍，周期不变   C. 半径不变，周期减半', ans: '选 B。R = mv/(qB) 随 v 加倍，T = 2πm/(qB) 与 v 无关。' },
+      { diff: 'mid', tag: '高考中档', q: '质子与 α 粒子以相同动能垂直射入同一匀强磁场，二者轨道半径之比 R_H : R_α 为（  ）\nA. 1 : 1   B. 1 : 2   C. 2 : 1   D. 1 : 4', ans: '选 A。R = √(2mEₖ)/(qB)，mα = 4mH 且 qα = 2qH，故 √4 / 2 = 1 : 1。' },
+      { diff: 'hard', tag: '压轴拓展', q: '（变式）某粒子以 v = 10⁶ m/s、与 B 夹角 37° 斜射入磁场，已知 R = 0.06 m，求其螺旋运动螺距 d。', ans: 'v⊥ = 0.6v，v∥ = 0.8v，T = 2πR/v⊥，故 d = v∥T = 2πR(v∥/v⊥) = 2π × 0.06 × (4/3) ≈ 0.50 m。' }
+    ]
+  },
+  vibration: {
+    steps: [
+      { t: '步骤 1 · 简谐运动回复力特征', d: 'F = -kx，加速度与位移大小成正比、方向始终指向平衡位置。' },
+      { t: '步骤 2 · 固有频率与阻尼振动', d: '阻尼振动振幅与机械能减小，但周期和频率保持不变。' },
+      { t: '步骤 3 · 受迫振动与共振曲线', d: '稳定后 f振 = f驱，与 f₀ 无关；当 f驱 = f₀ 时发生共振振幅最大。' },
+      { t: '步骤 4 · 单摆测重力加速度实验', d: '利用 T²-L 图线斜率 k = 4π²/g 消除摆长恒定系统误差。' }
+    ],
+    quizzes: [
+      { diff: 'basic', tag: '基础夯实', q: '某单摆固有频率为 1 Hz，在频率为 2 Hz 的周期性驱动力作用下稳定振动，其周期为（  ）\nA. 1 s   B. 0.5 s   C. 2 s   D. 0.25 s', ans: '选 B。稳定后频率等于驱动力频率 2 Hz，故 T = 1/2 = 0.5 s。' },
+      { diff: 'mid', tag: '高考中档', q: '军队过桥便步走、火车过桥减速，这两项措施的共同物理目的是（  ）\nA. 减小桥梁承重   B. 防止桥梁发生共振   C. 增大桥梁固有频率', ans: '选 B。避免周期性驱动力频率接近桥梁固有频率引发共振破坏。' },
+      { diff: 'hard', tag: '压轴拓展', q: '（变式）钢轨长 25 m，列车固有周期 0.5 s，求列车运行的危险车速（km/h）。', ans: 'v = l / T₀ = 25 / 0.5 = 50 m/s = 180 km/h。' }
+    ]
+  },
+  wave: {
+    steps: [
+      { t: '步骤 1 · 区分振动图像与波形图像', d: 'x-t 图看单一质点随时间变化（读 T）；y-x 图看某时刻所有质点分布（读 λ）。' },
+      { t: '步骤 2 · 上下坡法判质点振动方向', d: '顺着波传播方向看，“上坡下振、下坡上振”，牢记质点绝不随波迁移。' },
+      { t: '步骤 3 · 波速公式与多解问题', d: 'v = λf = λ/T；未给出传播方向或经过整数倍周期时注意双向性与周期性多解。' },
+      { t: '步骤 4 · 波的叠加、干涉与衍射', d: '步调相同波源：路程差 Δr = kλ 振动加强，Δr = (k + 0.5)λ 振动减弱。' }
+    ],
+    quizzes: [
+      { diff: 'basic', tag: '基础夯实', q: '一列横波波长 4 m、频率 2.5 Hz，则波速为（  ）\nA. 1.6 m/s   B. 6.5 m/s   C. 10 m/s   D. 20 m/s', ans: '选 C。v = λf = 4 × 2.5 = 10 m/s。' },
+      { diff: 'mid', tag: '高考中档', q: '横波沿 x 轴正方向传播，某时刻位于波峰的质点经过 3T/4 后，其位置和速度方向为（  ）\nA. 平衡位置，向上   B. 平衡位置，向下   C. 波谷，速度为零', ans: '选 A。波峰 →(T/4) 平衡位置向下 →(T/2) 波谷 →(3T/4) 回到平衡位置且向上运动。' },
+      { diff: 'hard', tag: '压轴拓展', q: '（变式）两相干波源步调一致、波长 λ = 2 m，P 点到两波源距离分别为 5 m 和 8 m，判断 P 点振动加强还是减弱。', ans: '波程差 Δr = 8 - 5 = 3 m = 1.5λ（半波长的奇数倍），故 P 点为振动减弱点。' }
+    ]
+  }
+};
+
+let currentDtDomain = 'circuit';
+let dtDoneMap = {};
+let dtNotes = [
+  { id: 'n1', domain: 'circuit', color: 'c-blue', title: '闭合电路“串反并同”速判口诀', body: '某一电阻增大时，与它串联或间接串联的元件电流、电压、功率均减小；与它并联或间接并联的元件均增大。' },
+  { id: 'n2', domain: 'vibration', color: 'c-red', title: '受迫振动高频易错点', body: '学生极易把“固有频率”误填为稳定后的振动频率。讲评时务必用 3D 模型强调：频率看驱动，振幅看差距！' },
+  { id: 'n3', domain: 'em', color: 'c-purple', title: '带电粒子有界磁场解题三步法', body: '一找圆心（两速度垂线交点），二求半径（勾股定理/三角函数），三算时间（圆心角 θ 对应周期比例）。' }
+];
+
+try {
+  const savedNotes = localStorage.getItem('dt_physics_notes_v1');
+  if (savedNotes) dtNotes = JSON.parse(savedNotes);
+  const savedDone = localStorage.getItem('dt_physics_done_v1');
+  if (savedDone) dtDoneMap = JSON.parse(savedDone);
+} catch (e) {}
+
+function saveDtState() {
+  try {
+    localStorage.setItem('dt_physics_notes_v1', JSON.stringify(dtNotes));
+    localStorage.setItem('dt_physics_done_v1', JSON.stringify(dtDoneMap));
+  } catch (e) {}
+}
+
+function renderDtGuide() {
+  const path = DT_PATHS[currentDtDomain];
+  const doneSet = dtDoneMap[currentDtDomain] || [];
+  const pct = Math.round((doneSet.length / path.steps.length) * 100);
+  document.getElementById('dtProgText').textContent = doneSet.length + ' / ' + path.steps.length + ' 步（' + pct + '%）';
+  document.getElementById('dtProgFill').style.width = pct + '%';
+
+  const container = document.getElementById('dtGuideList');
+  container.innerHTML = path.steps.map((st, idx) => {
+    const isDone = doneSet.includes(idx);
+    return '<div class="dt-step-item' + (isDone ? ' done' : '') + '">' +
+      '<div class="dt-step-top">' +
+        '<div class="dt-step-title">' + escapeHtml(st.t) + '</div>' +
+        '<button class="btn sm ' + (isDone ? 'teal' : '') + '" data-toggle-step="' + idx + '">' + (isDone ? '✓ 已掌握' : '标记掌握') + '</button>' +
+      '</div>' +
+      '<p style="font-size:14px;color:var(--muted);">' + escapeHtml(st.d) + '</p>' +
+    '</div>';
+  }).join('');
+
+  container.querySelectorAll('[data-toggle-step]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.toggleStep);
+      const arr = dtDoneMap[currentDtDomain] || [];
+      dtDoneMap[currentDtDomain] = arr.includes(i) ? arr.filter(x => x !== i) : [...arr, i];
+      saveDtState();
+      renderDtGuide();
+    });
+  });
+}
+
+function renderDtQuizzes() {
+  const diff = document.getElementById('dtDiffSelect').value;
+  const list = DT_PATHS[currentDtDomain].quizzes.filter(q => diff === 'all' || q.diff === diff);
+  const el = document.getElementById('dtQuizList');
+  el.innerHTML = list.map((q, idx) =>
+    '<div class="dt-quiz-card" data-qidx="' + idx + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+        '<span class="tag purple">' + escapeHtml(q.tag) + '</span>' +
+        '<button class="btn sm" data-reveal-q="' + idx + '">点击显示/隐藏解析</button>' +
+      '</div>' +
+      '<div style="white-space:pre-line;font-weight:700;font-size:14.5px;">' + (idx + 1) + '. ' + escapeHtml(q.q) + '</div>' +
+      '<div class="dt-quiz-ans"><b>参考解析：</b>' + escapeHtml(q.ans) + '</div>' +
+    '</div>'
+  ).join('');
+
+  el.querySelectorAll('[data-reveal-q]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.dt-quiz-card').classList.toggle('open');
+    });
+  });
+}
+
+function renderDtNotes() {
+  const kw = document.getElementById('dtNoteSearch').value.trim().toLowerCase();
+  const filtered = dtNotes.filter(n => !kw || n.title.toLowerCase().includes(kw) || n.body.toLowerCase().includes(kw));
+  document.getElementById('dtNoteCount').textContent = '共 ' + filtered.length + ' 条知识笔记';
+  const grid = document.getElementById('dtNotesGrid');
+  grid.innerHTML = filtered.map(n =>
+    '<div class="dt-note-card ' + n.color + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:start;gap:6px;">' +
+        '<strong style="font-size:14.5px;">' + escapeHtml(n.title) + '</strong>' +
+        '<button class="btn sm" data-del-note="' + n.id + '" style="min-height:24px;padding:1px 7px;">×</button>' +
+      '</div>' +
+      '<p style="font-size:13.5px;color:#334155;">' + escapeHtml(n.body) + '</p>' +
+    '</div>'
+  ).join('');
+
+  grid.querySelectorAll('[data-del-note]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      dtNotes = dtNotes.filter(n => n.id !== btn.dataset.delNote);
+      saveDtState();
+      renderDtNotes();
+    });
+  });
+}
+
+document.getElementById('dtLocalUrl').addEventListener('input', e => {
+  const v = e.target.value.trim() || 'http://localhost:3782';
+  document.getElementById('dtLaunchLink').href = v;
+});
+
+document.querySelectorAll('#dtDomainChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentDtDomain = btn.dataset.dtdomain;
+    document.querySelectorAll('#dtDomainChips .chip').forEach(c => c.classList.toggle('active', c === btn));
+    renderDtGuide();
+    renderDtQuizzes();
+  });
+});
+
+document.querySelectorAll('[data-dtsub]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-dtsub]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.dt-subpanel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.dtsub).classList.add('active');
+  });
+});
+
+document.getElementById('dtDiffSelect').addEventListener('change', renderDtQuizzes);
+document.getElementById('btnDtGenQuiz').addEventListener('click', () => {
+  renderDtQuizzes();
+  showToast('已刷新【' + DOMAIN_META[currentDtDomain].name + '】变式题组');
+});
+
+document.getElementById('btnDtAddNote').addEventListener('click', () => {
+  const t = document.getElementById('dtNoteTitle').value.trim();
+  const b = document.getElementById('dtNoteBody').value.trim();
+  const c = document.getElementById('dtNoteColor').value;
+  if (!t || !b) { showToast('请填写笔记标题和内容'); return; }
+  dtNotes.unshift({ id: 'n' + Date.now(), domain: currentDtDomain, color: c, title: t, body: b });
+  document.getElementById('dtNoteTitle').value = '';
+  document.getElementById('dtNoteBody').value = '';
+  saveDtState();
+  renderDtNotes();
+  showToast('已保存至本地知识中枢');
+});
+
+document.getElementById('dtNoteSearch').addEventListener('input', renderDtNotes);
+
+document.getElementById('btnDtJump3D').addEventListener('click', () => {
+  studioViewer.setDomain(currentDtDomain);
+  document.querySelectorAll('#studioDomainChips .chip').forEach(c => c.classList.toggle('active', c.dataset.sdomain === currentDtDomain));
+  document.querySelector('[data-tab="tabStudio"]').click();
+  showToast('已联动切换至 3D 模型：' + DOMAIN_META[currentDtDomain].name);
+});
+
+document.getElementById('btnDtPushPpt').addEventListener('click', () => {
+  const meta = DOMAIN_META[currentDtDomain];
+  const qs = DT_PATHS[currentDtDomain].quizzes.map((q, i) => 'Q: ' + (i + 1) + '. ' + q.q + '\n解: ' + q.ans).join('\n\n');
+  document.getElementById('pptTitleInput').value = meta.name + ' · 变式讲评课堂PPT';
+  document.getElementById('pptSourceInput').value = '# ' + meta.name + ' 核心规律回顾\n- ' + DT_PATHS[currentDtDomain].steps.map(s => s.t + '：' + s.d).join('\n- ') + '\n\n' + qs;
+  buildPpt();
+  document.querySelector('[data-tab="tabPpt"]').click();
+  showToast('已推送至“课堂 HTML PPT 生成”，共 ' + pptSlides.length + ' 页');
+});
+
+document.getElementById('btnDtPushHandout').addEventListener('click', () => {
+  loadDomainPreset(currentDtDomain);
+  document.querySelector('[data-tab="tabOcr"]').click();
+  showToast('已同步至“识图讲义 + 3D 模型”页');
+});
+
+document.getElementById('btnDtExportKb').addEventListener('click', () => {
+  const lines = ['# 高中物理教学知识库（DeepTutor RAG 导入包）', ''];
+  Object.entries(DOMAIN_META).forEach(([k, m]) => {
+    lines.push('## ' + m.name);
+    DT_PATHS[k].steps.forEach(s => lines.push('- **' + s.t + '**：' + s.d));
+    lines.push('');
+  });
+  lines.push('## 教师自定义知识笔记');
+  dtNotes.forEach(n => lines.push('### ' + n.title + '\n' + n.body + '\n'));
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = '高中物理_DeepTutor知识库.md';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('已导出 DeepTutor 知识库 .md 文件，可直接拖入原版 DeepTutor 知识中枢');
+});
+
+renderDtGuide();
+renderDtQuizzes();
+renderDtNotes();
+
+// ==================== ONLINE AI ENGINE (HTTPS + GRACEFUL OFFLINE FALLBACK) ====================
+const API_PRESETS = {
+  deepseek: { url: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
+  gemini: { url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', model: 'gemini-2.5-flash' },
+  qwen: { url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-vl-plus' },
+  openai: { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
+  custom: { url: 'https://', model: '' }
+};
+
+let onlineCfg = {
+  enabled: false,
+  preset: 'deepseek',
+  url: API_PRESETS.deepseek.url,
+  model: API_PRESETS.deepseek.model,
+  apiKey: ''
+};
+
+try {
+  const rawCfg = localStorage.getItem('physics_workbench_online_cfg_v1');
+  if (rawCfg) onlineCfg = Object.assign(onlineCfg, JSON.parse(rawCfg));
+} catch (e) {}
+
+function saveOnlineCfg() {
+  try { localStorage.setItem('physics_workbench_online_cfg_v1', JSON.stringify(onlineCfg)); } catch (e) {}
+}
+
+function updateOnlineUI() {
+  const pill = document.getElementById('btnOpenOnlineModal');
+  const lbl = document.getElementById('modeLabel');
+  const banner = document.getElementById('onlineStatusBanner');
+  const isOn = onlineCfg.enabled && onlineCfg.apiKey && onlineCfg.url.startsWith('https://');
+  pill.classList.toggle('online', isOn);
+  lbl.textContent = isOn ? ('在线 AI 已开启 (' + (onlineCfg.model || '已连接') + ')') : '离线模式 · 点击开启在线 AI';
+  if (isOn) {
+    banner.className = 'status-banner ok';
+    banner.textContent = '在线 AI 模式已启用：当前模型 ' + onlineCfg.model + '，支持真实多模态识图解题、AI 排版 PPT 与物理导师在线对话。';
+  } else {
+    banner.className = 'status-banner';
+    banner.textContent = '当前处于离线模式：所有 3D 模型、PPT 排版、讲义打印均可零网络本地运行；填写 HTTPS API Key 后即可开启在线 AI 能力。';
+  }
+}
+
+function syncModalInputs() {
+  document.getElementById('apiPresetSelect').value = onlineCfg.preset || 'deepseek';
+  document.getElementById('apiBaseUrl').value = onlineCfg.url || '';
+  document.getElementById('apiModelName').value = onlineCfg.model || '';
+  document.getElementById('apiKeyInput').value = onlineCfg.apiKey || '';
+}
+
+async function callOnlineLLM(messages, maxTokens) {
+  if (!onlineCfg.enabled || !onlineCfg.apiKey) {
+    throw new Error('请先点击顶部“开启在线 AI”配置有效的 API Key');
+  }
+  if (!onlineCfg.url || !onlineCfg.url.startsWith('https://')) {
+    throw new Error('接口地址必须使用安全的 https:// 协议');
+  }
+  const resp = await fetch(onlineCfg.url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + onlineCfg.apiKey.trim()
+    },
+    body: JSON.stringify({
+      model: onlineCfg.model.trim() || 'gpt-4o-mini',
+      messages: messages,
+      temperature: 0.3,
+      max_tokens: maxTokens || 1400
+    })
+  });
+  if (!resp.ok) {
+    const errTxt = await resp.text().catch(() => '');
+    throw new Error('接口返回 HTTP ' + resp.status + (errTxt ? '：' + errTxt.slice(0, 120) : ''));
+  }
+  const data = await resp.json();
+  const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  if (!content) throw new Error('模型未返回有效内容');
+  return content;
+}
+
+// Modal wiring
+document.getElementById('btnOpenOnlineModal').addEventListener('click', () => {
+  syncModalInputs();
+  updateOnlineUI();
+  document.getElementById('onlineModal').classList.add('show');
+});
+document.getElementById('btnCloseOnlineModal').addEventListener('click', () => {
+  document.getElementById('onlineModal').classList.remove('show');
+});
+document.getElementById('onlineModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
+});
+
+document.getElementById('apiPresetSelect').addEventListener('change', e => {
+  const p = API_PRESETS[e.target.value];
+  if (p && e.target.value !== 'custom') {
+    document.getElementById('apiBaseUrl').value = p.url;
+    document.getElementById('apiModelName').value = p.model;
+  }
+});
+
+document.getElementById('btnSaveOnlineCfg').addEventListener('click', () => {
+  const url = document.getElementById('apiBaseUrl').value.trim();
+  const model = document.getElementById('apiModelName').value.trim();
+  const key = document.getElementById('apiKeyInput').value.trim();
+  const preset = document.getElementById('apiPresetSelect').value;
+  if (!url.startsWith('https://')) {
+    showToast('接口地址必须以 https:// 开头');
+    return;
+  }
+  if (!key) {
+    showToast('请填入有效的 API Key');
+    return;
+  }
+  onlineCfg = { enabled: true, preset: preset, url: url, model: model || 'deepseek-chat', apiKey: key };
+  saveOnlineCfg();
+  updateOnlineUI();
+  showToast('在线 AI 模式已开启');
+});
+
+document.getElementById('btnSwitchOffline').addEventListener('click', () => {
+  onlineCfg.enabled = false;
+  saveOnlineCfg();
+  updateOnlineUI();
+  showToast('已切换回纯离线模式');
+});
+
+document.getElementById('btnTestOnlineCfg').addEventListener('click', async () => {
+  const url = document.getElementById('apiBaseUrl').value.trim();
+  const model = document.getElementById('apiModelName').value.trim();
+  const key = document.getElementById('apiKeyInput').value.trim();
+  const banner = document.getElementById('onlineStatusBanner');
+  if (!url.startsWith('https://') || !key) {
+    banner.className = 'status-banner err';
+    banner.textContent = '测试失败：请先填写 https:// 接口地址和 API Key。';
+    return;
+  }
+  onlineCfg = { enabled: true, preset: document.getElementById('apiPresetSelect').value, url: url, model: model, apiKey: key };
+  banner.className = 'status-banner';
+  banner.textContent = '正在向 ' + url + ' 发送连通性测试请求...';
+  const t0 = performance.now();
+  try {
+    const reply = await callOnlineLLM([{ role: 'user', content: '请仅回复：连通正常' }], 30);
+    const ms = Math.round(performance.now() - t0);
+    saveOnlineCfg();
+    updateOnlineUI();
+    banner.className = 'status-banner ok';
+    banner.textContent = '在线连接成功（耗时 ' + ms + ' ms）！模型返回：' + reply.slice(0, 40);
+  } catch (err) {
+    banner.className = 'status-banner err';
+    banner.textContent = '连接失败（已保留离线功能可用）：' + err.message;
+  }
+});
+
+// Online Feature 1: Vision / Text AI Problem Solving + Auto 3D Model + Handout
+document.getElementById('btnAiVisionSolve').addEventListener('click', async () => {
+  if (!onlineCfg.enabled || !onlineCfg.apiKey) {
+    document.getElementById('onlineModal').classList.add('show');
+    showToast('请先配置在线 API Key 以使用多模态识图解题');
+    return;
+  }
+  const btn = document.getElementById('btnAiVisionSolve');
+  const rawText = document.getElementById('ocrTextInput').value.trim();
+  const title = document.getElementById('ocrTitleInput').value.trim() || '物理在线 AI 解析讲义';
+  btn.disabled = true;
+  btn.textContent = 'AI 正在识图解析...';
+
+  const sysPrompt = '你是高中物理特级教师。请根据题目内容（或图片）严格返回纯 JSON（不要加 markdown 代码块），字段：{"domain":"circuit|newton|celestial|circular|em|vibration|wave","stem":"完整还原的题干","answers":[{"q":"小问","ans":"最终答案"}],"kp":["考点1","考点2"],"idea":"思路点拨","steps":["步骤①...","步骤②..."],"pitfall":"易错提醒"}';
+  const userContent = uploadedImgDataUrl
+    ? [
+        { type: 'text', text: '请识别这张物理试题图片并给出规范学生讲义解析。补充说明：' + (rawText || '无') },
+        { type: 'image_url', image_url: { url: uploadedImgDataUrl } }
+      ]
+    : ('请解析以下物理题目并按 JSON 输出：\n' + (rawText || DOMAIN_META[currentOcrDomain].sampleText));
+
+  try {
+    const res = await callOnlineLLM([
+      { role: 'system', content: sysPrompt },
+      { role: 'user', content: userContent }
+    ], 1600);
+    const jsonMatch = res.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('返回格式非 JSON，已展示原文');
+    const parsed = JSON.parse(jsonMatch[0]);
+    const dom = DOMAIN_META[parsed.domain] ? parsed.domain : detectDomainFromText(parsed.stem || rawText);
+    currentOcrDomain = dom;
+    document.querySelectorAll('#domainChips .chip').forEach(c => c.classList.toggle('active', c.dataset.domain === dom));
+    ocrViewer.setDomain(dom);
+    if (parsed.stem) document.getElementById('ocrTextInput').value = parsed.stem;
+
+    const imgBlock = uploadedImgDataUrl
+      ? '<div style="text-align:center;margin:10px 0;"><img src="' + uploadedImgDataUrl + '" alt="上传试题原图" style="max-width:100%;max-height:240px;border:1px solid #cbd5e1;border-radius:8px;"/></div>'
+      : '';
+    const ansRows = (parsed.answers || []).map(r => '<tr><td><b>' + escapeHtml(r.q) + '</b></td><td style="color:#1d4ed8;font-weight:800;">' + escapeHtml(r.ans) + '</td></tr>').join('');
+    const stepLines = (parsed.steps || []).map(s => '<p style="margin-bottom:6px;">' + escapeHtml(s) + '</p>').join('');
+    const kpTags = (parsed.kp || []).map(k => '<span class="tag" style="margin-right:6px;">' + escapeHtml(k) + '</span>').join('');
+    document.getElementById('handoutPreview').innerHTML =
+      '<div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">' +
+        '<h3 style="font-size:20px;font-weight:900;">' + escapeHtml(title) + '</h3>' +
+        '<div style="font-size:12.5px;color:#475569;margin-top:4px;">在线 AI 识图解析 · 匹配 3D 情境：' + DOMAIN_META[dom].name + '</div>' +
+      '</div>' +
+      '<div class="h-q-part"><div class="h-sec-title">第一部分：原题汇编</div>' + imgBlock + '<div style="white-space:pre-line;padding:6px 4px;">' + escapeHtml(parsed.stem || rawText) + '</div></div>' +
+      '<div class="h-ans-part"><div class="h-sec-title ans">第二部分：答案速查表</div><table class="h-table"><thead><tr><th style="width:30%;">题号 / 小问</th><th>参考答案</th></tr></thead><tbody>' + ansRows + '</tbody></table></div>' +
+      '<div class="h-sol-part"><div class="h-sec-title sol">第三部分：详细分步解析</div><div style="margin-bottom:8px;">' + kpTags + '</div><p style="margin-bottom:8px;"><b>【思路点拨】</b>' + escapeHtml(parsed.idea || '') + '</p>' + stepLines + '<div class="h-pitfall"><b>【易错提醒】</b>' + escapeHtml(parsed.pitfall || '') + '</div></div>';
+    showToast('在线 AI 识图解题完成，已同步切换 3D 模型：' + DOMAIN_META[dom].name);
+  } catch (err) {
+    showToast('在线解析异常，已自动回退离线模式：' + err.message);
+    document.getElementById('btnAnalyzeOcr').click();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '在线 AI 深度识图解题';
+  }
+});
+
+// Online Feature 2: AI Smart PPT Distiller
+document.getElementById('btnAiBuildPpt').addEventListener('click', async () => {
+  if (!onlineCfg.enabled || !onlineCfg.apiKey) {
+    document.getElementById('onlineModal').classList.add('show');
+    showToast('请先配置在线 API Key 以使用 AI 智能排版');
+    return;
+  }
+  const btn = document.getElementById('btnAiBuildPpt');
+  const raw = document.getElementById('pptSourceInput').value.trim();
+  if (!raw) { showToast('请先粘贴教案或试卷内容'); return; }
+  btn.disabled = true;
+  btn.textContent = 'AI 正在排版...';
+  try {
+    const prompt = '请把下面教学材料整理为课堂 PPT 结构文本。规则：知识页用 "# 标题" 开头加 "- 要点"；例题/试卷题用 "Q: 题干与选项" 开头，另起一行写 "解: 步骤1|步骤2|答案结论"；各页之间空一行。直接输出文本不要多余解释：\n\n' + raw;
+    const formatted = await callOnlineLLM([{ role: 'user', content: prompt }], 1800);
+    document.getElementById('pptSourceInput').value = formatted.trim();
+    buildPpt();
+    showToast('在线 AI 智能排版完成，共生成 ' + pptSlides.length + ' 页课堂 PPT');
+  } catch (err) {
+    showToast('在线排版失败，已使用离线引擎生成：' + err.message);
+    buildPpt();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '在线 AI 智能排版';
+  }
+});
+
+// Online Feature 3: DeepTutor Live AI Chat
+let dtChatHistory = [];
+function appendChat(role, text) {
+  const box = document.getElementById('dtChatBox');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + role;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendDtChat() {
+  const inp = document.getElementById('dtChatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  appendChat('user', q);
+
+  if (!onlineCfg.enabled || !onlineCfg.apiKey) {
+    const dom = detectDomainFromText(q);
+    const meta = DOMAIN_META[dom];
+    appendChat('ai', '【离线知识库回复 · ' + meta.name + '】\n核心思路：' + meta.idea + '\n易错提醒：' + meta.pitfall + '\n（提示：点击顶部“开启在线 AI”配置 API Key 后，即可启用大模型深度多轮辅导。）');
+    return;
+  }
+  dtChatHistory.push({ role: 'user', content: q });
+  const btn = document.getElementById('btnDtSendChat');
+  btn.disabled = true;
+  btn.textContent = '思考中...';
+  try {
+    const msgs = [
+      { role: 'system', content: '你是高中物理资深教学导师 DeepTutor，回答清晰、分步、贴合人教版高中物理教材，善于结合 3D 空间物理模型讲透本质。' },
+      ...dtChatHistory.slice(-8)
+    ];
+    const ans = await callOnlineLLM(msgs, 1200);
+    dtChatHistory.push({ role: 'assistant', content: ans });
+    appendChat('ai', ans);
+  } catch (err) {
+    appendChat('ai', '【在线请求失败】' + err.message + '\n你可以检查网络或 API Key，或继续使用离线引导模块。');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '发送';
+  }
+}
+
+document.getElementById('btnDtSendChat').addEventListener('click', sendDtChat);
+document.getElementById('dtChatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendDtChat(); });
+document.getElementById('btnDtClearChat').addEventListener('click', () => {
+  dtChatHistory = [];
+  document.getElementById('dtChatBox').innerHTML = '<div class="chat-msg ai">对话已清空，欢迎继续提问高中物理问题。</div>';
+});
+
+updateOnlineUI();
+</script>
+</body>
+</html>
